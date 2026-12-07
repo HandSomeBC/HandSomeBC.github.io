@@ -8,9 +8,12 @@
 | 地址 | 用途 | 游客访问 |
 | --- | --- | --- |
 | https://shenqi-zongmen-guide.app.workbuddy.host/?sharecode=C4HTKYZ4A6 | 主站，内容与本仓库 `index.html` 同步 | 支持 |
+| https://handsomebc.github.io/ | GitHub Pages 备用镜像，随 `main` 分支自动部署 | 支持 |
 | https://cnb.cool/shishenguilai/shenqi-zongmen-guide | CNB 源码仓库 | 支持 |
+| https://github.com/HandSomeBC/HandSomeBC.github.io | GitHub 源码仓库 | 支持 |
 
-主站链接可直接分享至宗门群，无需登录，长期有效。
+主站链接可直接分享至宗门群，无需登录，长期有效。GitHub Pages 面向国内访客时线路质量
+不稳定，作为备用镜像使用。
 
 ## 内容结构
 
@@ -33,17 +36,18 @@ python3 -m http.server 8686
 
 ## 静态托管部署
 
-### GitHub Pages
+### GitHub Pages（已部署）
 
-1. 新建公开仓库，将本目录推送至 `main` 分支；
-2. 仓库 **Settings → Pages → Build and deployment → Deploy from a branch**，选择 `main` 与 `/ (root)`，保存；
-3. 访问 `https://<用户名>.github.io/<仓库名>/`，推送后自动重新部署。
+本仓库已作为个人主页仓库 `HandSomeBC/HandSomeBC.github.io` 发布，站点地址为
+`https://handsomebc.github.io/`。仓库命名为 `<用户名>.github.io` 时，推送至 `main`
+后 Pages 自动启用（当前配置：`source = main / /`，状态 `built`），无需在设置中手动开启，
+后续每次推送自动重新部署。
 
 根目录已放置 `.nojekyll`，避免 Jekyll 构建介入。页面使用 hash 路由且无外部资源引用，
-部署于仓库子路径下可正常工作。GitHub Pages 面向国内访客时线路质量不稳定，建议作为备用镜像。
+部署于仓库子路径下同样可正常工作。
 
-若将仓库命名为 `<用户名>.github.io`，推送至 `main` 后 Pages 自动启用，访问地址为
-`https://<用户名>.github.io/`，无需在设置中手动开启。
+若改用普通仓库名部署，通用步骤为：新建公开仓库并推送 `main` → **Settings → Pages →
+Deploy from a branch** 选择 `main` 与 `/ (root)` → 访问 `https://<用户名>.github.io/<仓库名>/`。
 
 ### CNB 云原生开发预览
 
