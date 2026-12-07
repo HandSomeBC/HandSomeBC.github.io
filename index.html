@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>弑神归来 · 神器传说宗门攻略</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --paper:#f0e9d8; --paper2:#f9f4e7; --ink:#1c1a15; --ink2:#514b3f;
+  --cinnabar:#9c2b21; --dai:#334b48; --gold:#8a6a30; --line:#c6b99e;
+}
+body{
+  background:#1e1c18;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.055), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 5px);
+  color:var(--ink);
+  font-family:"Songti SC","SimSun","Noto Serif SC",serif;
+  padding-bottom:34px;
+}
+.wrap{
+  max-width:780px;margin:0 auto;background:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(90,76,52,.075) 0 1px, transparent 1px),
+    radial-gradient(circle at 78% 42%, rgba(90,76,52,.06) 0 1px, transparent 1px),
+    radial-gradient(circle at 35% 88%, rgba(90,76,52,.07) 0 1px, transparent 1px),
+    repeating-linear-gradient(0deg, rgba(120,104,72,.028) 0 1px, transparent 1px 4px);
+  background-size:37px 37px,53px 53px,43px 43px,auto;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 40px rgba(0,0,0,.6),inset 0 0 70px rgba(140,120,85,.10);
+}
+header{
+  background:#22201b;
+  background-image:
+    radial-gradient(ellipse at 16% 128%, rgba(255,255,255,.085) 0 34%, transparent 36%),
+    radial-gradient(ellipse at 92% -18%, rgba(156,43,33,.22) 0 30%, transparent 33%),
+    radial-gradient(ellipse at 66% 135%, rgba(51,75,72,.22) 0 28%, transparent 31%);
+  border-bottom:3px double #7a6745;
+  padding:22px 22px 16px;position:relative;overflow:hidden;
+}
+header:before{
+  content:"";position:absolute;right:-26px;top:-42px;width:250px;height:190px;
+  background:radial-gradient(ellipse at 60% 40%, rgba(255,255,255,.06), transparent 62%);
+  border-radius:50%;
+}
+header:after{
+  content:"";position:absolute;left:-40px;bottom:-52px;width:250px;height:130px;
+  background:radial-gradient(ellipse at 32% 62%, rgba(0,0,0,.5), transparent 66%);
+  pointer-events:none;
+}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;}
+header h1{
+  font-family:"STKaiti","KaiTi","楷体",serif;
+  font-size:34px;font-weight:700;letter-spacing:6px;color:#f6efe0;line-height:1.2;
+  text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 1px rgba(255,255,255,.3);
+}
+header h1 small{font-size:17px;letter-spacing:3px;color:#cbb68d;font-weight:400;text-shadow:none;}
+header .sub{font-size:14px;color:#bcb096;margin-top:9px;letter-spacing:1px;line-height:1.7;}
+.seal{
+  flex:0 0 auto;width:52px;height:52px;color:#f8eedb;
+  background-color:var(--cinnabar);
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(255,255,255,.13), transparent 46%),
+    radial-gradient(circle at 80% 76%, rgba(0,0,0,.16), transparent 42%);
+  font-family:"STKaiti","KaiTi",serif;font-size:17px;line-height:1.15;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border:2px solid #d6a294;border-radius:2px;transform:rotate(-8deg);
+  box-shadow:inset 0 0 0 2px rgba(255,240,225,.3),0 3px 10px rgba(0,0,0,.42);
+  padding:3px;
+}
+.hd-rule{
+  height:7px;margin-top:14px;position:relative;z-index:1;
+  border-top:1px solid rgba(203,182,141,.42);
+  border-bottom:3px double rgba(203,182,141,.42);
+}
+.hd-rule:before{content:"";position:absolute;left:0;top:2px;width:64px;height:2px;background:var(--cinnabar);}
+nav{
+  display:flex;gap:0;overflow-x:auto;
+  background:linear-gradient(180deg,#2e2b24,#211f1a);
+  border-top:1px solid rgba(156,43,33,.55);
+  border-bottom:2px solid #7a6745;
+  padding:0 8px;position:sticky;top:0;z-index:20;-webkit-overflow-scrolling:touch;
+}
+nav::-webkit-scrollbar{display:none;}
+nav button{
+  flex:0 0 auto;border:0;background:transparent;color:#c8bca2;
+  font-family:"STKaiti","KaiTi",serif;font-size:17.5px;letter-spacing:2px;
+  padding:12px 14px;cursor:pointer;position:relative;
+}
+nav button.on{color:#f8eedb;}
+nav button.on:after{
+  content:"";position:absolute;left:20%;right:20%;bottom:4px;height:3px;background:var(--cinnabar);
+}
+.page{display:none;padding:16px;}
+.page.on{display:block;}
+.card{
+  background:var(--paper2);border:1px solid #b9ac91;border-radius:2px;
+  padding:18px 19px;margin-bottom:14px;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(60,48,28,.08);
+}
+.card:before{
+  content:"";position:absolute;left:0;top:0;width:3px;height:100%;
+  background:linear-gradient(180deg,var(--ink),rgba(28,26,21,.28));opacity:.72;
+}
+.card.red:before{background:linear-gradient(180deg,var(--cinnabar),rgba(156,43,33,.28));}
+.card:after{
+  content:"";position:absolute;right:0;top:0;width:15px;height:15px;
+  border-top:2px solid rgba(28,26,21,.5);border-right:2px solid rgba(28,26,21,.5);
+}
+h2{
+  font-family:"STKaiti","KaiTi","楷体",serif;
+  font-size:24px;font-weight:700;letter-spacing:3px;color:var(--ink);
+  margin-bottom:15px;padding-bottom:11px;position:relative;
+}
+h2:before{
+  content:"";display:inline-block;width:7px;height:7px;background:var(--cinnabar);
+  margin-right:10px;transform:rotate(45deg);vertical-align:middle;
+}
+h2:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--ink) 0%,rgba(28,26,21,.5) 45%,rgba(28,26,21,.04) 100%);
+}
+h2 .en{font-family:serif;font-size:12.5px;color:var(--gold);letter-spacing:1px;margin-left:8px;}
+h3{
+  font-family:"STKaiti","KaiTi",serif;font-size:19px;letter-spacing:2px;
+  color:var(--dai);margin:18px 0 9px;
+}
+h3:first-child{margin-top:0;}
+h3.red{color:var(--cinnabar);}
+p,li{font-size:16px;line-height:1.85;color:#3b382f;}
+ul{list-style:none;}
+ul li{padding-left:17px;position:relative;margin:4px 0;}
+ul li:before{content:"·";position:absolute;left:2px;top:0;color:var(--cinnabar);font-weight:700;font-size:18px;}
+b,strong{color:var(--cinnabar);}
+.hl{color:var(--cinnabar);font-weight:700;}
+.tag{
+  display:inline-block;background:#ece5d6;border:1px solid var(--line);
+  border-radius:2px;padding:3px 9px;font-size:13px;color:var(--ink2);margin:2px 4px 2px 0;
+}
+.tag.red{background:#f6e5df;border-color:#d8a89e;color:var(--cinnabar);}
+.tag.dai{background:#e4ece8;border-color:#a9c0b8;color:var(--dai);}
+.tag.gold{background:#f4ecd8;border-color:#d8c48e;color:#7d6028;}
+.tag.zi{background:#ede6f2;border-color:#bca8cf;color:#6b4a86;}
+.tag.lv{background:#e5eee2;border-color:#a8c79c;color:#4f7038;}
+.grp{border-left:4px solid var(--ink);padding-left:11px;margin:18px 0 9px;font-family:"STKaiti","KaiTi",serif;font-size:19px;letter-spacing:2px;color:var(--ink);}
+.note{
+  font-size:14.5px;color:var(--ink2);line-height:1.8;margin-top:12px;
+  background:#ebe3d1;border-left:3px solid var(--ink2);padding:10px 13px;border-radius:2px;
+}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;}
+th,td{border:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top;line-height:1.65;word-break:break-word;overflow-wrap:anywhere;}
+th{background:#33302a;border-color:#4a453a;color:#f2e9d6;font-family:"STKaiti","KaiTi",serif;font-size:15.5px;letter-spacing:1px;}
+.flow{border:1px solid var(--line);border-radius:2px;padding:13px;margin-bottom:10px;background:#fffdf7;}
+.flow.red{border-color:#d8a89e;}
+.flow h3{margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;}
+.flow.red h3{color:var(--cinnabar);}
+.kv{display:grid;grid-template-columns:70px 1fr;gap:7px 11px;font-size:14.5px;line-height:1.75;}
+.kv .k{color:#8a8172;font-family:"STKaiti","KaiTi",serif;}
+.kv .v{color:#3b382f;}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.fact{background:#ede6d6;border:1px solid var(--line);border-radius:2px;padding:12px;text-align:center;}
+.fact b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:22px;letter-spacing:1px;}
+.fact span{display:block;font-size:13px;color:var(--ink2);margin-top:4px;}
+.codes{display:flex;flex-wrap:wrap;gap:7px;}
+.codes span{background:#f6e5df;border:1px solid #d8a89e;color:var(--cinnabar);border-radius:2px;padding:5px 9px;font-size:12.5px;font-family:ui-monospace,monospace;}
+/* ===== 推山海配置清单 ===== */
+.sh-list{margin-top:4px;}
+.sh-item{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:start;}
+.sh-item:last-child{border-bottom:0;}
+.sh-item .lb{
+  font-family:"STKaiti","KaiTi",serif;font-size:15px;letter-spacing:1px;
+  color:#fff;background:var(--dai);border-radius:2px;text-align:center;padding:4px 0;
+}
+.sh-item:nth-child(3n+2) .lb{background:var(--gold);}
+.sh-item:nth-child(3n+3) .lb{background:var(--cinnabar);}
+.sh-item .tx{font-size:15.5px;line-height:1.75;color:#3b382f;}
+.sh-item .sub{font-size:13px;color:var(--ink2);line-height:1.65;margin-top:3px;}
+/* ===== 幸运大转盘 ===== */
+#lucky p{font-size:17px;line-height:1.85;}
+#lucky .note{font-size:16px;line-height:1.8;}
+#lucky h2 .en{font-size:14px;}
+.wheel-wrap{position:relative;width:320px;height:320px;margin:8px auto 15px;}
+#wheel{width:320px;height:320px;display:block;border-radius:50%;border:5px solid var(--ink);
+  box-shadow:0 0 0 3px var(--paper2),0 0 0 6px var(--gold),0 7px 20px rgba(60,50,30,.24);
+  transition:transform 3.4s cubic-bezier(.12,.75,.15,1);}
+.wheel-pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:14px solid transparent;border-right:14px solid transparent;border-top:29px solid var(--cinnabar);
+  z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));}
+.wheel-pin:after{content:"";position:absolute;top:-33px;left:-10px;width:20px;height:20px;
+  border-radius:50%;background:var(--cinnabar);border:2px solid #fff;}
+.wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8eed6,#c9a86a);
+  border:3px solid var(--ink);z-index:2;display:flex;align-items:center;justify-content:center;
+  font-family:"STKaiti","KaiTi",serif;font-size:27px;color:var(--cinnabar);
+  box-shadow:0 2px 9px rgba(0,0,0,.22);cursor:pointer;user-select:none;}
+.wheel-hub:active{transform:translate(-50%,-50%) scale(.94);}
+.wheel-stat{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:var(--ink2);margin:10px 0 4px;}
+.wheel-stat b{color:var(--cinnabar);font-size:19px;}
+.spin-btn{display:inline-block;background:var(--cinnabar);color:#fff;font-family:"STKaiti","KaiTi",serif;
+  font-size:20px;letter-spacing:2px;border:0;border-radius:3px;padding:11px 22px;margin:4px 3px;
+  cursor:pointer;box-shadow:0 3px 0 #7d241c;}
+.spin-btn:disabled{background:#a89f8e;box-shadow:none;cursor:default;}
+.mini-btn{display:inline-block;background:var(--dai);color:#fff;font-family:"STKaiti","KaiTi",serif;
+  font-size:16.5px;letter-spacing:1px;border:0;border-radius:2px;padding:9px 15px;margin:4px 3px;cursor:pointer;}
+.mini-btn:disabled{background:#a89f8e;cursor:default;}
+.elder-grid{display:grid;gap:9px;}
+.elder-row{display:flex;align-items:center;gap:12px;background:#fffdf7;border:1px solid var(--line);
+  border-radius:2px;padding:11px 13px;}
+.elder-row .no{flex:0 0 32px;height:32px;border-radius:50%;background:#a89f8e;color:#fff;font-size:16px;
+  display:flex;align-items:center;justify-content:center;}
+.elder-row .nm{font-family:"STKaiti","KaiTi",serif;font-size:22px;letter-spacing:1px;color:#a89f8e;}
+.elder-row.filled{border-color:#d8a89e;background:#fbf1ec;}
+.elder-row.filled .no{background:var(--cinnabar);}
+.elder-row.filled .nm{color:var(--ink);}
+#roster{width:100%;box-sizing:border-box;min-height:230px;border:1px solid var(--line);
+  background:#fffdf7;border-radius:2px;padding:11px;font-family:"Songti SC","SimSun",serif;
+  font-size:17px;line-height:1.9;color:var(--ink);resize:vertical;}
+@media(max-width:380px){
+  .wheel-wrap,#wheel{width:286px;height:286px;}
+  .wheel-hub{width:66px;height:66px;font-size:23px;}
+  .spin-btn{font-size:18px;padding:10px 18px;}
+  .mini-btn{font-size:15.5px;padding:9px 13px;}
+  #lucky p{font-size:16px;}
+  #lucky .note{font-size:15.5px;}
+}
+footer{
+  text-align:center;font-size:13px;color:#7d745f;line-height:1.8;
+  padding:12px 16px 22px;font-family:"STKaiti","KaiTi",serif;
+  border-top:1px solid rgba(28,26,21,.18);margin:6px 22px 0;
+}
+.ft-clan{display:block;font-size:17px;letter-spacing:5px;color:var(--cinnabar);font-weight:700;margin-bottom:3px;}
+.tl-row{display:flex;gap:10px;margin-bottom:9px;}
+.tl-day{flex:0 0 92px;background:var(--dai);color:#fff;border-radius:2px;font-family:"STKaiti","KaiTi",serif;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;line-height:1.4;letter-spacing:1px;}
+.tl-row.key .tl-day{background:var(--cinnabar);}
+.tl-body{flex:1;background:#fffdf7;border:1px solid var(--line);border-radius:2px;padding:9px 12px;}
+.tl-body .t{font-size:15.5px;font-weight:700;font-family:"STKaiti","KaiTi",serif;letter-spacing:1px;}
+.tl-body .d{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.6;}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px;line-height:1.65;}
+.chain i{color:var(--cinnabar);font-style:normal;}
+.chain span{background:#ede6d6;border:1px solid var(--line);padding:3px 8px;border-radius:2px;}
+.matrix td:first-child,.matrix th:first-child{font-family:"STKaiti","KaiTi",serif;white-space:nowrap;}
+.win{color:var(--cinnabar);font-weight:700;}
+.lose{color:var(--dai);font-weight:700;}
+.decision{counter-reset:d;}
+.decision li{counter-increment:d;padding-left:29px;}
+.decision li:before{content:counter(d);background:var(--dai);color:#fff;width:19px;height:19px;border-radius:50%;font-size:12.5px;line-height:19px;text-align:center;top:3px;}
+/* ===== 化身详情面板 ===== */
+.detail-btn{
+  display:inline-block;margin-top:11px;background:var(--dai);color:#fff;
+  font-family:"STKaiti","KaiTi",serif;font-size:14px;letter-spacing:1px;
+  border:0;border-radius:2px;padding:6px 13px;cursor:pointer;
+}
+.detail-btn:hover{background:var(--cinnabar);}
+.panel{
+  background:var(--paper2);border:2px solid var(--ink);border-radius:3px;
+  box-shadow:inset 0 0 0 3px var(--paper2), inset 0 0 0 4px var(--line);
+  margin-bottom:14px;
+}
+.panel-hd{
+  background:linear-gradient(180deg,#f0e8d6,#e2d9c3);border-bottom:2px solid var(--ink);
+  padding:11px 16px;text-align:center;position:relative;
+  font-family:"STKaiti","KaiTi",serif;font-size:24px;font-weight:700;letter-spacing:5px;
+}
+.panel-hd .back{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  background:var(--dai);color:#fff;border:0;border-radius:2px;
+  font-family:"STKaiti","KaiTi",serif;font-size:14px;letter-spacing:1px;
+  padding:6px 10px;cursor:pointer;
+}
+.panel-body{padding:14px;}
+.panel-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:11px;}
+.panel-title b{font-family:"STKaiti","KaiTi",serif;font-size:22px;letter-spacing:2px;}
+.panel-title .en{font-family:serif;font-size:12px;color:var(--gold);letter-spacing:1px;}
+.sec-label{
+  font-family:"STKaiti","KaiTi",serif;font-size:16px;letter-spacing:2px;
+  color:var(--dai);margin:15px 0 8px;padding-left:8px;border-left:3px solid var(--dai);
+}
+.sec-label.red{color:var(--cinnabar);border-color:var(--cinnabar);}
+.sec-label small{font-family:"Songti SC","SimSun",serif;font-size:12.5px;letter-spacing:0;color:var(--ink2);font-weight:400;}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.slot-grid.four{grid-template-columns:repeat(4,1fr);}
+.slot-grid.six{grid-template-columns:repeat(2,1fr);gap:9px;}
+.slot{
+  background:#fffdf7;border:1px solid var(--line);border-radius:2px;
+  padding:8px 7px;text-align:center;min-height:76px;
+}
+/* 核心六格：横排标题 + 突出推荐值 + 小字备注 */
+.slot.big{text-align:left;padding:10px 11px;min-height:0;}
+.slot.big .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.slot.big .ic{width:26px;height:26px;margin:0;font-size:15px;flex:0 0 26px;}
+.slot.big .k{font-size:13.5px;color:var(--ink2);}
+.slot.big .v{font-size:15px;margin:0 0 3px;word-break:break-all;}
+.slot.big .d{font-size:11.5px;margin:0;}
+.slot .ic{
+  width:30px;height:30px;margin:0 auto 5px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"STKaiti","KaiTi",serif;font-size:17px;color:#fff;background:var(--dai);
+}
+.slot.s1 .ic{background:var(--gold);}
+.slot.s2 .ic{background:var(--cinnabar);}
+.slot.s3 .ic{background:#6b7fa8;}
+.slot.tian .ic{background:var(--cinnabar);}
+.slot.di .ic{background:var(--dai);}
+.slot.ren .ic{background:var(--gold);}
+.slot .k{font-family:"STKaiti","KaiTi",serif;font-size:12px;color:var(--ink2);}
+.slot .v{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;margin-top:2px;word-break:break-all;}
+.slot .d{font-size:11.5px;color:var(--ink2);line-height:1.45;margin-top:3px;}
+.core-box{
+  background:#efe9db;border-left:3px solid var(--cinnabar);
+  padding:10px 12px;font-size:14.5px;line-height:1.75;margin-bottom:7px;
+}
+.attr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.attr{background:#ede6d6;border:1px solid var(--line);border-radius:2px;padding:8px 5px;text-align:center;}
+.attr .k{font-family:"STKaiti","KaiTi",serif;font-size:12px;color:var(--ink2);}
+.attr .v{font-size:13px;color:var(--cinnabar);font-weight:700;line-height:1.5;margin-top:3px;}
+.panel-note{
+  font-size:12.5px;color:var(--ink2);text-align:center;margin-top:11px;
+  font-family:"STKaiti","KaiTi",serif;line-height:1.7;
+}
+@media(max-width:480px){
+  header{padding:16px 14px 13px;}
+  header h1{font-size:24px;letter-spacing:3px;}
+  header h1 small{font-size:13px;letter-spacing:1px;}
+  header .sub{font-size:12.5px;line-height:1.6;}
+  .seal{width:44px;height:44px;font-size:14px;}
+  .card{padding:15px 13px;}
+  .kv{grid-template-columns:58px 1fr;gap:6px 8px;font-size:14px;}
+  h2{font-size:21px;letter-spacing:2px;}
+  h2 .en{font-size:11px;}
+  h3{font-size:18px;}
+  nav button{font-size:17px;padding:12px 12px;}
+  .page{padding:12px;}
+  th,td{padding:8px 5px;font-size:13.5px;}
+  .tl-day{flex-basis:78px;font-size:14px;}
+  .tl-body{padding:8px 10px;}
+  .tl-body .t{font-size:15px;}
+  .fact b{font-size:20px;}
+  .fact span{font-size:12px;}
+  .panel-hd{font-size:20px;letter-spacing:3px;padding:9px 10px;}
+  .panel-hd .back{font-size:12.5px;padding:5px 7px;left:8px;}
+  .panel-body{padding:11px;}
+  .panel-title b{font-size:19px;}
+  .slot-grid.four{grid-template-columns:repeat(2,1fr);}
+  .attr-grid{grid-template-columns:repeat(2,1fr);}
+  .slot{padding:7px 5px;min-height:70px;}
+  .slot .ic{width:26px;height:26px;font-size:15px;margin-bottom:4px;}
+  .slot .v{font-size:12.5px;}
+  .slot .d{font-size:11px;}
+  .slot.big{padding:9px 9px;min-height:0;}
+  .slot.big .v{font-size:14px;}
+  .slot.big .d{font-size:11.5px;}
+  .detail-btn{font-size:13px;padding:5px 10px;}
+  .sh-item{grid-template-columns:50px 1fr;gap:8px;}
+  .sh-item .lb{font-size:14px;}
+  .sh-item .tx{font-size:15px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hd-top">
+    <div>
+      <h1>弑神归来 <small>· 宗门攻略</small></h1>
+      <div class="sub">神器传说 · 弑神归来宗门秘录<br>八派 / 器灵 / 灵兽 / 仙术 / 功法<br>法宝 / 法相 / 神通 / 推山海 / 大转盘</div>
+    </div>
+    <div class="seal">弑神<br>归来</div>
+  </div>
+  <div class="hd-rule"></div>
+</header>
+
+<nav id="nav">
+  <button class="on" data-p="home">卷首</button>
+  <button data-p="liu">八派</button>
+  <button data-p="ke">克制</button>
+  <button data-p="qiling">器灵</button>
+  <button data-p="lingshou">灵兽</button>
+  <button data-p="xian">仙术</button>
+  <button data-p="gong">功法</button>
+  <button data-p="fabao">法宝</button>
+  <button data-p="faxiang">法相</button>
+  <button data-p="shentong">神通</button>
+  <button data-p="shanhai">推山海 · 残阵</button>
+  <button data-p="lucky">大转盘</button>
+</nav>
+
+<div class="page on" id="home">
+  <div class="card red">
+    <h2>宗门战速查<span class="en">BATTLE</span></h2>
+    <div class="facts">
+      <div class="fact"><b>周一 10:00</b><span>准时开战</span></div>
+      <div class="fact"><b>7 天</b><span>持续周期</span></div>
+      <div class="fact"><b>22:00</b><span>每日结算</span></div>
+      <div class="fact"><b>2 万</b><span>初始仙粮</span></div>
+    </div>
+    <div class="tl-row" style="margin-top:13px"><div class="tl-day">周一<br>10时</div><div class="tl-body"><div class="t">抢地盘</div><div class="d">开战即抢占区域；入场较晚将额外消耗 1 万粮草</div></div></div>
+    <div class="tl-row"><div class="tl-day">周一<br>至周二</div><div class="tl-body"><div class="t">发育攒粮</div><div class="d">留 1 万粮保底，外圈远古多狩猎粮食</div></div></div>
+    <div class="tl-row"><div class="tl-day">周二<br>23:59</div><div class="tl-body"><div class="t">上四方 · 清狩猎</div><div class="d">准点上四方，叫阵昆仑，清空狩猎次数</div></div></div>
+    <div class="tl-row"><div class="tl-day">周三<br>23:59</div><div class="tl-body"><div class="t">清叫阵</div><div class="d">冲 150 万分，留 1 万粮用于下来清次数</div></div></div>
+    <div class="tl-row key"><div class="tl-day">周四<br>00时</div><div class="tl-body"><div class="t">上昆仑</div><div class="d">22 点结算前占领，结算后撤回原据点</div></div></div>
+    <div class="note">积分已改版：<span class="hl">个人积分 = 基础个人积分 × 区域系数</span>，区域越高基础分与系数双高（详见下方积分机制）。<br>任务每 5 次算 1 点宗门完成度，<span class="hl">务必凑整数</span>，剩余留最后一天冲 50 点。</div>
+  </div>
+  <div class="card">
+    <h2>积分机制（新版）<span class="en">SCORE</span></h2>
+    <div class="note" style="margin-top:0">个人可在狩猎、叫阵中获取个人积分参与个人排行榜。<span class="hl">宗门停留的区域等级越高，获得的个人积分越多</span>——同样的次数，高阶区收益是低阶区的数倍。</div>
+    <div class="grp" style="margin-top:12px">狩猎 · 山脉区域</div>
+    <table style="margin-top:6px">
+      <tr><th>项目（低 → 高）</th><th>普通</th><th>稀有</th><th>上古</th><th>远古</th><th>四方狩猎山</th></tr>
+      <tr><td>产出粮草</td><td>60</td><td>90</td><td>110</td><td>130</td><td>160</td></tr>
+      <tr><td>基础个人积分</td><td>80</td><td>90</td><td>110</td><td>120</td><td>130</td></tr>
+      <tr><td>宗门积分</td><td>800</td><td>1000</td><td>1200</td><td>1500</td><td>1800</td></tr>
+    </table>
+
+    <div class="grp" style="margin-top:14px">叫阵 · 灵脉区域</div>
+    <table style="margin-top:6px">
+      <tr><th>项目（低 → 高）</th><th>一</th><th>二</th><th>三</th><th>四</th><th>昆仑（最高）</th></tr>
+      <tr><td>胜利 · 基础个人积分</td><td>540</td><td>630</td><td>710</td><td>800</td><td>890</td></tr>
+      <tr><td>失败 · 基础个人积分</td><td>32</td><td>38</td><td>43</td><td>48</td><td>54</td></tr>
+      <tr><td>胜利 · 宗门积分</td><td>1620</td><td>1890</td><td>2170</td><td>2430</td><td>2700</td></tr>
+      <tr><td>失败 · 宗门积分</td><td>120</td><td>140</td><td>160</td><td>180</td><td>190</td></tr>
+    </table>
+    <div class="note" style="margin-top:8px"><span class="hl">昆仑叫阵（最高档）分数</span>：胜利 基础个人 890 / 宗门 2700；失败 基础个人 54 / 宗门 190。再乘区域系数即为实际到手分。<br>叫阵在灵脉区域进行（小型 → 大型 → 四方神山 → 昆仑），<span class="hl">失败也给个人与宗门积分</span>；五档为区域等级由低到高，具体档位对应以游戏内为准。</div>
+    <div class="note"><span class="hl">区域分两套体系</span>（低 → 高）：<br>　山脉：普通 → 稀有 → 上古 → 远古 → 四方狩猎山<br>　灵脉：小型 → 大型 → 四方神山 → 昆仑<br>本表五档为区域等级由低到高，狩猎按山脉、叫阵按灵脉结算。区域等级越高，基础积分和区域系数越高，叫阵首选昆仑。<br>区域系数（游戏内原文，列 6 档）：1 / 1.2 / 1.5 / 1.8 / 2 / 2.5，档位对应以游戏内为准。<br>旧攻略的「昆仑 890 / 橙 800 / 紫 710、绿 130 / 远古 120」只对应第三至五档的基础个人积分，<span class="hl">既没覆盖低档、也没乘区域系数</span>，所以照着算会偏低。</div>
+  </div>
+  <div class="card">
+    <h2>八派总览<span class="en">OVERVIEW</span></h2>
+    <table>
+      <tr><th>流派</th><th>本门心法</th><th>克谁</th><th>怕谁</th></tr>
+      <tr><td>连爆流</td><td>连击堆暴伤，针对高血量目标</td><td>闪避系、低速阵容</td><td>反击流、抗暴</td></tr>
+      <tr><td>闪避流</td><td>高闪避躲伤害，靠反击续航</td><td>纯爆发、高战暴击队</td><td>命中流、饕餮</td></tr>
+      <tr><td>连晕流</td><td>连击触发击晕，限制对手行动</td><td>慢速阵容、回血流</td><td>闪避、抗击晕</td></tr>
+      <tr><td>反暴抗击晕</td><td>受击—反击—吸血循环</td><td>暴击流、控制队</td><td>驱散、高命中连击</td></tr>
+      <tr><td>连击反击抗击晕</td><td>连击触发反击，饕餮吞属性</td><td>闪避、暴击、同战内战</td><td>强控链断节奏</td></tr>
+      <tr><td>闪避抗暴击</td><td>闪避 + 抗暴，防暴击速杀</td><td>连爆、暴击速杀</td><td>命中流、必中</td></tr>
+      <tr><td>闪避抗击晕</td><td>闪避+抗击晕破高频控制</td><td>控制型 BOSS、高频控制队</td><td>必中、超长控链</td></tr>
+      <tr><td>击晕命中流</td><td>命中法相 + 飞龙在天，持续控制</td><td>回血流、慢速阵容</td><td>闪避、抗击晕</td></tr>
+    </table>
+    <div class="note">本表按属性判定链整理。设防原则：<span class="hl">依据对手主要输出方式，在对应判定层配置克制属性。</span></div>
+  </div>
+  <div class="card">
+    <h2>兑换码<span class="en">GIFTS</span></h2>
+    <div class="codes"><span>VIP123</span><span>VIP222</span><span>VIP666</span><span>VIP888</span><span>VIP999</span><span>666777</span></div>
+    <div class="note">以上为游戏内官方公告列出的现有礼包码，未列的不收录。路径：头像 → 兑换码 → 邮箱手动领。区分大小写，整串复制，勿含空格。</div>
+  </div>
+</div>
+
+<div class="page" id="liu">
+  <div class="card">
+    <h2>判定的五重门<span class="en">MECHANISM</span></h2>
+    <p>每次出手需依次经过五道属性判定：<span class="hl">命中 → 闪避 → 暴击 → 击晕 → 连击 / 反击</span>。各流派的差异在于将资源集中于特定判定层，以提高自身通过率或降低对手通过率。</p>
+    <div class="chain" style="margin-top:10px">
+      <span>命中</span><i>→</i><span>闪避</span><i>→</i><span>暴击</span><i>→</i><span>击晕</span><i>→</i><span>连击 / 反击</span>
+    </div>
+    <p style="margin-top:10px">由此推出三条铁律：</p>
+    <ul>
+      <li><b>闪避怕命中</b>：堆命中、饕餮吞闪避、飞龙在天强制控，都能绕过闪避。</li>
+      <li><b>暴击怕抗暴</b>：暴击判定独立于闪避，所以闪避流必须补抗暴，否则被连爆穿。东皇钟法相就是为了堵这个漏洞。</li>
+      <li><b>击晕怕抗击晕</b>：控制未生效即无输出窗口，击晕命中流易被抗击晕与闪避针对。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>一 · 连爆流<span class="en">CRIT BURST</span></h2>
+    <div class="flow red">
+      <h3>高爆发 · 连击暴击 <span class="tag red">适用 PVE</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">连击率日常跟自身等级数值一致即可（等级多少堆多少）；打异兽要 120+、降魔要 140+，按目标玩法拉高；其余投向暴击、爆伤，暴击判定无视闪避。</div>
+        <div class="k">器灵</div><div class="v">帝血弑天 + 银翼神枪 + 剑魂道尊；后期换幻雷天神，或绿野仙灵 + 金蛇瑶光强化暴击。</div>
+        <div class="k">功法</div><div class="v">4 青云剑诀 / 4 奔雷一击，或 2+2 混搭；青云堆连击与攻击，奔雷大幅提升暴伤。<span class="hl">千幻迷魂是击晕功法，击晕影响暴击，连爆流不用</span>。</div>
+        <div class="k">仙术</div><div class="v">绝技腥风血雨、心法倒转乾坤、御灵灵气赐福、身法破杀千里（配反击词条）。</div>
+        <div class="k">法宝</div><div class="v">轩辕剑打 BOSS；噬魂弓加攻减防；断魂刃补暴伤。</div>
+        <div class="k">神通</div><div class="v">天位天龙祖/贯日（加伤害），地位地凤凰（免伤），人位驭兽乱舞。</div>
+        <div class="k">灵兽</div><div class="v">古剑灵 &gt; 玄鸟 &gt; 玄武；前期可用云翅鸟过渡，应龙提供前期暴击加成。</div>
+        <div class="k">短板</div><div class="v">怕反击流和抗暴；连击率不足会断档（异兽 120+、降魔 140+），前期属性低时打不出致命伤。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二 · 闪避流<span class="en">EVADE</span></h2>
+    <div class="flow">
+      <h3>高闪避 · 反击续航 <span class="tag dai">越级 / PVP</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">主堆闪避，同时兼顾生命、减伤。核心是「闪避即续航 + 反击」。</div>
+        <div class="k">器灵</div><div class="v">绝命乐师（闪避回血反伤）+ 古灵舞者（闪避率 + 吸血）+ 剑逍遥（闪避后反击）。</div>
+        <div class="k">功法</div><div class="v">灵蝶闪四件套（半血以下闪避翻倍）；补奔雷剑诀维持连击次数。</div>
+        <div class="k">仙术</div><div class="v">绝技天罡正气、心法倒转乾坤、御灵真元护体、身法护体神雷（配闪避词条）。</div>
+        <div class="k">法宝</div><div class="v">昆仑镜（反伤）、伏羲琴（治疗）；适用于应对控制型对手。</div>
+        <div class="k">神通</div><div class="v">天龙祖 / 地凤凰 / 驭兽乱舞，与连爆流通用。</div>
+        <div class="k">灵兽</div><div class="v">幽冥蛟（闪避后群体反击 + 叠锋芒）+ 云翅鸟；前期小鸟即可。</div>
+        <div class="k">短板</div><div class="v">怕必中、超高命中、饕餮吞闪避；被控制链压住开不出技能也很被动。</div>
+      </div>
+      <div class="note">循环机制：半血触发灵蝶闪 → 闪避回血反伤 → 云翅鸟假死诱敌 → 幽冥蛟群体反击 → 古灵舞者吸血回复。该体系适用于后期越战力对抗。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>三 · 连晕流<span class="en">STUN CHAIN</span></h2>
+    <div class="flow">
+      <h3>连环控制 · 前期推图 <span class="tag gold">过渡</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">主连击副击晕，打架则主击晕；连击是击晕的触发器。</div>
+        <div class="k">器灵</div><div class="v">爱神翼姬（单控增伤）+ 幻雷天神（群晕）+ 帝血弑天（连击发动机）；诡术妖狐、火狐妖姬补击晕。</div>
+        <div class="k">功法</div><div class="v">千幻迷魂四件套为主，可配青云剑诀强化控制。</div>
+        <div class="k">仙术</div><div class="v">天罡正气配飞龙在天，或极度深寒配倒转乾坤；弑心封印降对面全抵抗。</div>
+        <div class="k">灵兽</div><div class="v">玄武（成本高）、金乌、玄鸟、铁角牛；朱雀可延长控制时间。</div>
+        <div class="k">短板</div><div class="v">爆发不足，开场晕失败就被反打；后期 BOSS 抗晕，控制链一处短板就断。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card red">
+    <h2>四 · 反暴抗击晕流<span class="en">COUNTER</span></h2>
+    <div class="flow red">
+      <h3>反击吸血 · 抗击晕续航 <span class="tag red">反制暴击</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">不堆输出，堆反击 + 抗暴 + 抗击晕 + 吸血。核心是让对面的暴击和击晕全部落空，再用反击把伤害还回去。</div>
+        <div class="k">器灵</div><div class="v">核心是 <b>剑魂道尊 + 西门使者</b>——剑魂道尊暴击后 +20% 攻击、持续 3 回合；西门使者撑起反击与抗击晕（具体效果以游戏内为准）。焰舞影可作吸血 / 抗击晕补充：每次反击提升 6.5% 吸血，最多叠 5 层。</div>
+        <div class="k">功法</div><div class="v">青云剑诀四件套，生存优先；词条选连击、反击、抗击晕。</div>
+        <div class="k">仙术</div><div class="v">绝技天罡正气、心法倒转乾坤/暴炎之盾、御灵真元护体/五毒朱砂、身法回天真气。</div>
+        <div class="k">法宝</div><div class="v">东皇钟（抗暴击，专堵暴击判定）、伏羲琴（治疗）、昆仑镜（反伤）。</div>
+        <div class="k">神通</div><div class="v">地凤凰走免伤路线，人位寒冰补控；法相可选抗暴或抗击晕。</div>
+        <div class="k">灵兽</div><div class="v">玄武扛伤，幽冥蛟闪避反击；有青龙、百花仙子续航更佳。</div>
+        <div class="k">克制</div><div class="v"><span class="win">克：</span>暴击流、击晕控制队。<span class="lose">怕：</span>驱散（清吸血层数）、高命中连击。</div>
+        <div class="k">场景</div><div class="v">斗法打高战暴击队、残阵幻境 11 层后反暴/反晕体系。</div>
+      </div>
+      <div class="note">这套的精髓在「属性对冲」：对面堆什么，你就抗什么。对面暴击高就东皇钟抗暴，对面击晕高就补抗击晕，靠剑魂道尊 + 西门使者的反击与吸血把消耗战拖成自己的胜利。</div>
+    </div>
+  </div>
+
+  <div class="card red">
+    <h2>五 · 连击反击抗击晕流<span class="en">COUNTER CHAIN</span></h2>
+    <div class="flow red">
+      <h3>连击触发 · 反击兜底 <span class="tag red">连击反击</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">连击做发动机，反击做兜底输出，抗击晕保证循环不断档。功法、装备要同时盯暴击和命中两个词条。</div>
+        <div class="k">器灵</div><div class="v">焰舞影（反击吸血 + 抗击晕）+ 帝血弑天（连击核心）+ 剑魂道尊 / 幻雷天神。控制型可补古灵精怪。</div>
+        <div class="k">功法</div><div class="v">4 青云剑诀 + 奔雷剑诀保连击次数。</div>
+        <div class="k">仙术</div><div class="v">绝技极度深寒、心法疾风突斩（连击流神技）、御灵灵气赐福、身法游龙身法。</div>
+        <div class="k">法宝</div><div class="v">轩辕剑、噬魂弓；法相带抗暴或命中，看同大区什么流派多。</div>
+        <div class="k">神通</div><div class="v">天卦橙色武圣/红色贯日，地卦橙色龙神/红色凤凰，人卦橙色武圣/红色寒冰。</div>
+        <div class="k">灵兽</div><div class="v"><b>饕餮</b>（满级转移对面 60% 最高属性给自己）+ 麒麟连携；饕餮要抵抗灵兽、速度，完美四技能是抵抗灵兽 + 加速 + 强化爆伤 + 威力。</div>
+        <div class="k">克制</div><div class="v"><span class="win">克：</span>闪避流（堆命中 + 饕餮吞闪避）、暴击流（吞暴击属性越打越强）、同流派内战。<span class="lose">怕：</span>强控链断节奏。</div>
+        <div class="k">场景</div><div class="v">跨服、同战力内战、打闪避和暴击队。</div>
+      </div>
+      <div class="note">饕餮为该体系的数值核心：将对手最高属性的 60% 转移至自身，形成此消彼长。对阵闪避流时，功法与装备堆命中、法相带命中，配合饕餮吞取闪避，可抵消对方的闪避优势。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>六 · 闪避抗暴击流<span class="en">EVADE + ANTICRIT</span></h2>
+    <div class="flow">
+      <h3>闪避 + 抗暴双防 <span class="tag dai">抗暴</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">闪避 + 抗暴双堆。暴击判定不看闪避，纯闪避流会被连爆穿，抗暴就是专门补这个洞。</div>
+        <div class="k">器灵</div><div class="v">绝命乐师 + 古灵舞者 + 剑逍遥；对面控制多可把剑逍遥换鬼谷尊皇。</div>
+        <div class="k">功法</div><div class="v">灵蝶闪四件套，额外洗抗暴击词条。</div>
+        <div class="k">仙术</div><div class="v">天罡正气、倒转乾坤、真元护体、护体神雷（配闪避词条）。</div>
+        <div class="k">法宝</div><div class="v">昆仑镜 + 东皇钟（抗暴法相）；伏羲琴补治疗。</div>
+        <div class="k">神通</div><div class="v">地凤凰免伤是关键，人位寒冰补控。</div>
+        <div class="k">灵兽</div><div class="v">幽冥蛟 + 玄武；平民带狮子副宠、麒麟或龙。</div>
+        <div class="k">克制</div><div class="v"><span class="win">克：</span>连爆流、暴击速杀。<span class="lose">怕：</span>命中流、必中机制、饕餮。</div>
+        <div class="k">场景</div><div class="v">越级爬塔、PVP 防暴击、飞升仙界高难本。</div>
+      </div>
+      <div class="note">「飞升仙界」实战配置参考：4 阶抗击晕法相，面板闪避约 150，器灵帝血 + 古灵精怪 + 剑逍遥（这套不要乐师），仙术极度深寒 + 倒转 + 真元 + 游龙身法，灵兽觉醒虫子。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>七 · 闪避抗击晕流<span class="en">EVADE + ANTISTUN</span></h2>
+    <div class="flow">
+      <h3>闪避 + 抗击晕 <span class="tag dai">应对控制</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">高闪避 + 抗击晕，应对控制频率高的 BOSS。不让控住，就不掉血。</div>
+        <div class="k">器灵</div><div class="v">绝命乐师 + 鬼谷尊皇 + 剑逍遥；后期乐师、逍遥保留，其余换帝血弑天。</div>
+        <div class="k">功法</div><div class="v">灵蝶闪四件套 + 抗击晕词条；法相 4 阶抗击晕，面板闪避拉到 150 左右。</div>
+        <div class="k">仙术</div><div class="v">绝技七星唤灵（无则其他输出）、心法倒转乾坤、御灵五毒朱砂配真元护体、身法护体神雷。</div>
+        <div class="k">法宝</div><div class="v">昆仑镜（加反伤）+ 伏羲琴（加治疗）。</div>
+        <div class="k">神通</div><div class="v">与连爆流通用，优先天龙祖 / 地凤凰 / 驭兽乱舞。</div>
+        <div class="k">灵兽</div><div class="v">幽冥蛟、玄武、云翅鸟；山海挑战用这套适配大部分关卡。</div>
+        <div class="k">克制</div><div class="v"><span class="win">克：</span>红毛怪、控制型 BOSS、高频控制队。<span class="lose">怕：</span>必中、超长控链。</div>
+        <div class="k">场景</div><div class="v">应对控制型对手、山海挑战、控制副本。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>八 · 击晕命中流（罚站仙术流）<span class="en">PERMASTUN</span></h2>
+    <div class="flow">
+      <h3>高频击晕 · 持续控制 <span class="tag gold">PVP 罚站</span></h3>
+      <div class="kv">
+        <div class="k">心法</div><div class="v">主堆击晕，法相首选命中（次选抗连或抗暴）。命中为击晕生效的前提；命中不足时击晕无法生效。</div>
+        <div class="k">器灵</div><div class="v">核心古灵精怪 + 帝血弑天 + 诡术妖姬；击晕低就把帝血换火狐妖姬；没有核心用爱神之翼、石榴姐补。</div>
+        <div class="k">功法</div><div class="v">千幻迷魂四件套抢控制，先手压制。</div>
+        <div class="k">仙术</div><div class="v">麒麟主宠：天罡正气 + 飞龙在天 + 真元护体 + 游龙身法。<br>非麒麟主宠：天罡正气 + 飞龙在天 + 灵气赐福 + 回天真气。<br>麒麟主宠无天罡：任意绝技（推荐万蛊蚀天）+ 飞龙在天 + 灵气赐福 + 回天真气。</div>
+        <div class="k">法宝</div><div class="v">命中法相为主；玄机册补控，轩辕剑补输出。</div>
+        <div class="k">神通</div><div class="v">人位寒冰强化控制，天位选伤害类。</div>
+        <div class="k">灵兽</div><div class="v">麒麟、天狐、夜魇狮、噬金虫；被动技能最好带灵兽抵抗、强化击晕。启动后两回合一次飞龙，晕两回合。</div>
+        <div class="k">克制</div><div class="v"><span class="win">克：</span>回血流、慢速阵容。<span class="lose">怕：</span>闪避、抗击晕。</div>
+        <div class="k">场景</div><div class="v">试炼 1-6 图、竞技场持续控制、对阵回血阵容。</div>
+      </div>
+      <div class="note">核心机制为「每两回合释放一次飞龙，击晕持续两回合」，控制链成型后可持续压制对手。若开场击晕未命中或对手闪避较高，控制链即中断，因此对命中与击晕数值要求较高。</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="ke">
+  <div class="card red">
+    <h2>五行相克图<span class="en">COUNTERS</span></h2>
+    <p>把八派按「判定链」压缩成四大家——<b>连、闪、暴、控</b>，相克关系就清楚了：</p>
+    <ul>
+      <li><b>暴克闪</b>：暴击判定无视闪避，连爆流是闪避流的天敌。</li>
+      <li><b>闪克连</b>：高闪避让连击落空，打断连击节奏和吸血循环。</li>
+      <li><b>连克暴</b>：高频攻击稀释单次暴击收益，还能打断暴击节奏。</li>
+      <li><b>控制克慢速</b>：击晕命中流克制回血、低速等慢速阵容。</li>
+      <li><b>反克控与暴</b>：反暴抗击晕流用抗击晕 + 抗暴把这两家废掉，再靠反击吸血取胜。</li>
+      <li><b>吞克一切</b>：饕餮转移对面 60% 最高属性，同流派内战几乎无解。</li>
+    </ul>
+    <div class="note">各流派相互克制，需依据对手阵容切换；105 级后建议常备两套装备以便调整。</div>
+  </div>
+  <div class="card">
+    <h2>克制矩阵<span class="en">MATRIX</span></h2>
+    <table class="matrix">
+      <tr><th>本派 ＼ 对手</th><th>连爆</th><th>闪避</th><th>击晕</th><th>回血</th></tr>
+      <tr><td>连爆流</td><td>—</td><td class="win">克</td><td>平</td><td class="win">克</td></tr>
+      <tr><td>闪避流</td><td class="lose">被克</td><td>—</td><td class="win">克</td><td>平</td></tr>
+      <tr><td>击晕命中</td><td>平</td><td class="lose">被克</td><td>—</td><td class="win">克</td></tr>
+      <tr><td>反暴抗击晕</td><td class="win">克</td><td>平</td><td class="win">克</td><td class="lose">被克</td></tr>
+      <tr><td>连击反击</td><td class="win">克</td><td class="win">克</td><td>平</td><td>平</td></tr>
+    </table>
+    <div class="note">回血流克制链里没细讲，但记住一条：回血流最怕强控链打断吸血节奏，击晕流和驱散是它的克星。</div>
+  </div>
+  <div class="card">
+    <h2>怎么选流派<span class="en">DECISION</span></h2>
+    <ol class="decision">
+      <li>先看你要打什么：推图选连爆或闪避，PVP 看对面阵容，BOSS 看属性类型。</li>
+      <li>其次核对已有核心器灵：核心器灵决定流派上限——持有焰舞影可构建反击系，持有古灵精怪可构建击晕命中，持有饕餮可构建连击反击。</li>
+      <li>然后定词条：连爆堆连击（日常跟自身等级一致，异兽 120+、降魔 140+）+ 暴击，闪避堆闪避 + 抗暴，击晕堆命中 + 击晕，反击堆反击 + 抗击晕。</li>
+      <li>最后配六件套：器灵、功法、仙术、法宝、神通、灵兽都指向同一个目标，不要混搭。</li>
+      <li>105 级后建议配置两套：一套 PVE 连爆推关，一套 PVP 闪避或反击，随化身切换。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="page" id="qiling">
+  <div class="card">
+    <h2>器灵玩法规则<span class="en">RULES</span></h2>
+    <ul>
+      <li>消耗<b>引魂珠</b>在聚灵池召唤，小概率出完整器灵、大概率出碎片；重复器灵自动转碎片。</li>
+      <li>所有器灵的属性<b>叠加生效，不用上阵</b>；上阵的才在战斗中触发技能，<b>最多上阵 3 个</b>。</li>
+      <li>每升到 5 的倍数，器灵战斗技能效果提升。保底：100 抽必出橙或红，接着 100 抽必出红，轮换。</li>
+      <li>引魂珠 200 灵玉 / 粒；<span class="hl">建议集中于幻境活动期间召唤</span>（约 200~300 抽保底），避免分散抽取。</li>
+    </ul>
+    <div class="note">颜色分级与技能数值来自多份攻略交叉整理，<span class="hl">具体以游戏内器灵面板为准</span>——同名器灵不同版本可能调整。</div>
+  </div>
+
+  <div class="card">
+    <h2>器灵图鉴<span class="en">BY COLOR</span></h2>
+    <div class="note" style="margin-top:0">器灵按品质分档，<span class="hl">招引 100 抽保底出橙 / 红、再 100 抽保底出红</span>，红色为最高档。公开资料对各器灵所属档位的标注不一致，此处仅作去重与归位，<span class="hl">每只的准确颜色一律以游戏内器灵面板为准</span>。标注「实测」者为玩家实机确认的高品质器灵。</div>
+
+    <div class="grp">🔴 红色器灵 <span class="tag red">最高品质 · 抽卡保底</span></div>
+    <table>
+      <tr><th>器灵</th><th>战斗效果</th><th>流派</th></tr>
+      <tr><td>帝血弑天</td><td>开局 +18% 攻击，残血再 +12%；万金油攻击增幅，全流派可挂</td><td>连爆 / 连击 / 反击</td></tr>
+      <tr><td>神龙天女</td><td>+62% 额外攻击、10% 回血持续 3 回合；主要增幅灵兽，配应龙/玄虎</td><td>灵兽增伤流</td></tr>
+      <tr><td>幻雷天神 <span class="tag red" style="padding:0 5px;font-size:11px">实测</span></td><td>高额连击，异兽推本强；幻境活动后热度降</td><td>连击 / 连晕</td></tr>
+      <tr><td>绝命乐师 <span class="tag red" style="padding:0 5px;font-size:11px">实测</span></td><td>开战生命 +20%，闪避时回攻击力 90% 血并反 90% 伤害</td><td>闪避核心</td></tr>
+      <tr><td>古灵舞者 <span class="tag red" style="padding:0 5px;font-size:11px">实测</span></td><td>开战 +40% 闪避持续到底；前期闪避不足时强</td><td>闪避</td></tr>
+      <tr><td>焰舞影</td><td>反击叠 6.5% 吸血 ×5 层，加连击/反击/抗击晕/闪避</td><td>反击 / 反暴抗击晕</td></tr>
+      <tr><td>鬼谷尊皇</td><td>加闪避与反伤、抗击晕</td><td>闪避抗击晕</td></tr>
+      <tr><td>暴走使者</td><td>高额攻击加成，万金油二号；连击流异兽排名强</td><td>通用 / 连击</td></tr>
+      <tr><td>红魔王子</td><td>连击能力强，连击流补位</td><td>连击</td></tr>
+      <tr><td>银翼神枪 <span class="tag red" style="padding:0 5px;font-size:11px">实测</span></td><td>开局 +10% 攻击，连击时偷取目标约 5% 攻击（两回合重置）；亦作「银翼枪神」</td><td>连爆 / 连击</td></tr>
+    </table>
+
+    <div class="grp">🟠 橙色器灵 <span class="tag gold">主力 / 高性价比</span></div>
+    <table>
+      <tr><th>器灵</th><th>战斗效果</th><th>流派</th></tr>
+      <tr><td>绿野仙灵</td><td>开战 +40% 暴击持续到底（连爆流异兽适用）</td><td>暴击 / 连爆</td></tr>
+      <tr><td>金蛇瑶光</td><td>+15% 暴击率、+40% 暴伤（易获取）</td><td>暴击</td></tr>
+      <tr><td>炎炽凤羽</td><td>30% 概率额外回攻击力 80% 生命；连击流前期回复</td><td>连击续航</td></tr>
+      <tr><td>古灵精怪</td><td>每回合 +20 仙术能量，绝技伤害 +20%、绝技额外 +65% 暴击；击晕命中流启动核心</td><td>击晕命中 / 罚站</td></tr>
+      <tr><td>邪锋女侠</td><td>每次攻击 +10% 暴击，最多 5 层持续到底</td><td>暴击续航</td></tr>
+      <tr><td>海龙公主</td><td>生命首次低于 30% 时受伤 -50% 持续到底</td><td>保命 / 续航</td></tr>
+      <tr><td>天山魔女</td><td>暴击时 40% 概率击晕敌人</td><td>连晕 / 控制</td></tr>
+      <tr><td>爱神翼姬</td><td>击晕时造成 30% 攻击力额外伤害</td><td>连晕 / 控制</td></tr>
+      <tr><td>独孤剑客</td><td>自身闪避时本回合反击 +55%</td><td>闪避反击</td></tr>
+      <tr><td>剑魂道尊</td><td>暴击后 +20% 攻击持续 3 回合，主线可得</td><td>连爆 / 反击</td></tr>
+    </table>
+
+    <div class="grp">🟣 紫色器灵 <span class="tag zi">过渡 / 补位</span></div>
+    <table>
+      <tr><th>器灵</th><th>战斗效果</th><th>流派</th></tr>
+      <tr><td>梦境女戎</td><td>每回合 30% 概率使敌方全体命中 -10%，持续 2 回合；连击 +1</td><td>控制 / 连击</td></tr>
+      <tr><td>诡术妖姬 / 火狐妖姬</td><td>击晕增伤，控场补位</td><td>连晕 / 控制</td></tr>
+      <tr><td>剑逍遥</td><td>闪避后触发反击，血量越低反击越猛</td><td>闪避 / 反击</td></tr>
+      <tr><td>驭兽师</td><td>开战灵兽攻击或治疗 +22% 持续到底</td><td>灵兽流</td></tr>
+    </table>
+
+    <div class="grp">🟢 绿色器灵 <span class="tag lv">前期过渡</span></div>
+    <table>
+      <tr><th>器灵</th><th>战斗效果</th><th>定位</th></tr>
+      <tr><td>火蛇</td><td>开局 +9% 攻击，并加成防御、暴击、攻击，持续到战斗结束</td><td>攻击暴击，前期通用输出</td></tr>
+      <tr><td>地灵</td><td>灵兽释放技能时额外造成 20% 攻击力伤害，强化爆伤；随等级提升附带击晕</td><td>灵兽增伤 + 控制，前期过渡</td></tr>
+    </table>
+    <div class="note">「焰舞影 + 火蛇 + 地灵」为前期常见组合：焰舞影提供反击吸血（见红色组），火蛇补充攻击与暴击，地灵强化灵兽并附带击晕。<span class="hl">「前期」指该组合用于过渡，不代表两者同属反击流</span>。</div>
+    <div class="note">整理说明：已合并重复条目——「幻雷天神」原分列红 / 橙两档且描述不一致，「银翼神枪 / 银翼枪神」为同一器灵的两种写法，现统一归入红档。<span class="hl">颜色分档以游戏内器灵面板为准</span>。效果描述供参考。上阵 3 个紫色及以上可激活生命 +10%。</div>
+  </div>
+</div>
+
+<div class="page" id="lingshou">
+  <div class="card">
+    <h2>品质颜色与机制<span class="en">RULES</span></h2>
+    <p style="font-size:15px">灵宠按品质分为 <b>绿 / 橙 / 红</b> 三档；<span class="hl">每只的准确颜色以游戏内灵兽面板为准</span>。</p>
+    <ul>
+      <li>捕捉消耗<b>御兽符</b>；任何灵宠都有概率洗出被动特性词条（见下方「灵宠特性」）。</li>
+      <li>主宠 4 个基础技能共 40 级；吞噬 1 次随机 +1 级，<b>已吞过 10 次的副宠被吞时只算 1 次，但可给主宠 +11 级技能</b>。</li>
+      <li><b>洗练</b>可提升技能上限、洗出特性；<b>重设</b>返还升级材料；<b>放生</b>仅返还 80% 材料并折算少量灵兽饼干。</li>
+    </ul>
+    <div class="note">以上为系统机制，不含培养建议。数值与颜色分档未经游戏内逐条核对，<span class="hl">以游戏内灵兽面板为准</span>。</div>
+  </div>
+
+  <div class="card">
+    <h2>灵宠图鉴 · 按颜色<span class="en">BY COLOR</span></h2>
+    <div class="note" style="margin-top:0">本页仅列<b>品质颜色</b>与<b>灵宠特性（技能机制）</b>，<span class="hl">不含强度排名、流派适配与培养建议</span>。</div>
+
+    <div class="grp">🔴 红色灵宠 <span class="tag red">最高品质档</span></div>
+    <table>
+      <tr><th style="width:96px">灵宠</th><th>特性（技能机制）</th></tr>
+      <tr><td>应龙</td><td>每回合放技能，提供约 50% 暴击率加成</td></tr>
+      <tr><td>麒麟</td><td>触发「弑神者」后暴伤 +150%、攻速 +30%</td></tr>
+      <tr><td>玄武</td><td>隔 2 回合放技能，治疗量为主角攻击力 142%，治疗效果可叠 5 层</td></tr>
+      <tr><td>玄鸟</td><td>高速连击增伤；可洗出「暴击恢复」特性</td></tr>
+      <tr><td>饕餮</td><td>满级转移对面 60% 最高属性给自己</td></tr>
+      <tr><td>幽冥蛟</td><td>闪避后群体反击，并叠锋芒</td></tr>
+      <tr><td>古剑灵</td><td>连击爆发向（具体技能以游戏内面板为准）</td></tr>
+      <tr><td>金乌</td><td>灼烧 + 暴击烈日</td></tr>
+      <tr><td>朱雀</td><td>延长灼烧持续时间</td></tr>
+    </table>
+
+    <div class="grp">🟠 橙色灵宠 <span class="tag gold">中阶品质档</span></div>
+    <table>
+      <tr><th style="width:96px">灵宠</th><th>特性（技能机制）</th></tr>
+      <tr><td>噬金虫</td><td>每 2 回合放技能；御兽符 300 兑换</td></tr>
+      <tr><td>鸾鸟 / 青鸾</td><td>治疗主角攻击力 85% 生命，下回合 15% 最终减伤</td></tr>
+      <tr><td>红蜘蛛</td><td>伤害随连击层数叠加，每层 +10%，最多 10 层</td></tr>
+      <tr><td>铁角牛</td><td>每 4 回合群体击晕，持续 2 回合</td></tr>
+      <tr><td>九色鹿 / 铜臂猿</td><td>隔 3 回合治疗，恢复主角攻击力生命值；九色鹿下回合抵挡一次伤害</td></tr>
+      <tr><td>天狐 / 夜魇狮</td><td>控制向（具体技能以游戏内面板为准）</td></tr>
+    </table>
+
+    <div class="grp">🟢 绿色灵宠 <span class="tag lv">基础品质档</span></div>
+    <table>
+      <tr><th style="width:96px">灵宠</th><th>特性（技能机制）</th></tr>
+      <tr><td>云翅鸟</td><td>每 3 回合 +40% 攻击力，易升星</td></tr>
+    </table>
+    <div class="note">以斜杠并列者（鸾鸟 / 青鸾、九色鹿 / 铜臂猿、天狐 / 夜魇狮）沿用原始资料的合并写法，未拆分各自技能，<span class="hl">以游戏内图鉴为准</span>。表内数值取自公开资料整理，未经逐条实机核对。部分灵宠（如白泽、青龙等）暂未收录，其名称与特性以游戏内图鉴为准。</div>
+  </div>
+
+  <div class="card">
+    <h2>灵宠特性 · 洗练词条<span class="en">TRAITS</span></h2>
+    <p style="font-size:15px">灵宠的「特性」指可洗练出的<b>被动技能词条</b>，任意灵宠都有概率获得，通过洗练提升技能上限后打造。</p>
+    <table>
+      <tr><th style="width:78px">类别</th><th>词条</th></tr>
+      <tr><td>基础属性</td><td>强攻、厚皮、加速</td></tr>
+      <tr><td>强化系</td><td>强化吸血、强化反击、强化连击、强化闪避、强化击晕、强化爆伤</td></tr>
+      <tr><td>破解系</td><td>破解暴击、破解治疗、破解反击</td></tr>
+      <tr><td>其他</td><td>抵抗灵兽、暴击恢复、威力</td></tr>
+    </table>
+    <div class="note">「抵抗灵兽 / 加速 / 强化爆伤 / 威力」取自饕餮四技能配置，「暴击恢复」取自玄鸟洗练；其余词条来自游戏内洗练机制说明。<span class="hl">完整词条池、名称与数值以游戏内洗练面板为准</span>。</div>
+  </div>
+</div>
+
+<div class="page" id="xian">
+  <div class="card">
+    <h2>仙术四槽位<span class="en">ARTS</span></h2>
+    <p>仙术分 <b>绝技 / 心法 / 御灵 / 身法</b> 四类，每类按流派选一本，精通加点单独记。</p>
+  </div>
+  <div class="card">
+    <h2>按流派配<span class="en">BY STYLE</span></h2>
+    <table>
+      <tr><th>流派</th><th>绝技</th><th>心法</th><th>御灵</th><th>身法</th></tr>
+      <tr><td>连爆流</td><td>腥风血雨（攻/爆伤）</td><td>倒转乾坤（暴击）</td><td>灵气赐福（灵攻）</td><td>破杀千里（吸血）</td></tr>
+      <tr><td>闪避流</td><td>天罡正气（攻击）</td><td>倒转乾坤（暴击）</td><td>真元护体（强疗）</td><td>护体神雷（闪避）</td></tr>
+      <tr><td>连晕流</td><td>极度深寒 / 天罡</td><td>倒转乾坤 / 七曜诛邪</td><td>灵气赐福（灵攻）</td><td>游龙身法</td></tr>
+      <tr><td>反暴抗击晕</td><td>天罡正气</td><td>暴炎之盾</td><td>真元护体 / 五毒朱砂</td><td>回天真气</td></tr>
+      <tr><td>连击反击</td><td>极度深寒</td><td>疾风突斩</td><td>灵气赐福</td><td>游龙身法</td></tr>
+      <tr><td>闪避抗暴</td><td>天罡正气</td><td>倒转乾坤</td><td>真元护体</td><td>护体神雷</td></tr>
+      <tr><td>闪避抗击晕</td><td>七星唤灵</td><td>倒转乾坤</td><td>五毒朱砂 + 真元护体</td><td>护体神雷</td></tr>
+      <tr><td>击晕命中</td><td>天罡正气 / 万蛊蚀天</td><td>飞龙在天</td><td>灵气赐福 / 真元护体</td><td>游龙身法 / 回天真气</td></tr>
+    </table>
+    <div class="note">括号内为精通优先加点方向。飞龙在天是击晕命中流的核心——配古灵精怪启动后，两回合一次技能晕两回合。</div>
+  </div>
+</div>
+
+<div class="page" id="gong">
+  <div class="card">
+    <h2>功法搭配<span class="en">MARTIAL ARTS</span></h2>
+    <table>
+      <tr><th>功法</th><th>效果</th><th>归属</th></tr>
+      <tr><td>千幻迷魂（4本）</td><td>击晕流经典，控场拉满；<span class="hl">击晕会影响暴击，连爆流忌用</span></td><td>连晕、击晕命中</td></tr>
+      <tr><td>青云剑诀（4本）</td><td>堆连击与攻击收益，四本才成套</td><td>连爆、反击</td></tr>
+      <tr><td>奔雷一击 / 奔雷剑诀（4本）</td><td>大幅提升暴伤 / 保连击次数</td><td>连爆、闪避</td></tr>
+      <tr><td>灵蝶闪（4本）</td><td>半血以下闪避翻倍；一说低于 55% 时下 3 回合 +50%</td><td>闪避系通用核心</td></tr>
+    </table>
+    <div class="note">只列游戏内确实存在的功法，均为四本成套。经玩家核实：旧版攻略里的「青辰剑诀 / 疾风剑气 / 回春诀」并不存在，已移除；<b>七曜诛邪属仙术（心法位，常作倒转乾坤的替代）</b>，不在功法之列。功法是少数能叠属性的途径——连击流盯命中、闪避流盯抗暴，就在功法词条里补。</div>
+  </div>
+  <div class="card">
+    <h2>词条红线<span class="en">RULES</span></h2>
+    <ul>
+      <li>连爆流：连击率日常跟自身等级数值一致即可（等级多少堆多少）；打异兽要 120+、降魔要 140+，按玩法目标堆；次补命中、吸血。</li>
+      <li>闪避流：主堆闪避，兼顾生命、减伤、抗暴。</li>
+      <li>连爆流不宜配置击晕功法（千幻迷魂）及眩晕、反击词条——<b>击晕会影响暴击</b>，且可能打断连击节奏。</li>
+      <li>击晕命中流：功法装备同时堆命中和击晕，法相选命中。</li>
+      <li>装备 20 级前只看基础属性，20 级后堆连击 ≥20% 再单选一种拉满。</li>
+      <li>炼器鼎是根基：7 级 → 20 级 → 35~38 级；箱子攒到鼎升级后集中开。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page" id="fabao">
+  <div class="card">
+    <h2>法宝图鉴<span class="en">TREASURES</span></h2>
+    <table>
+      <tr><th>法宝</th><th>用途</th><th>说明</th></tr>
+      <tr><td>轩辕剑</td><td>打 BOSS / 胖子 / 肉盾</td><td>高伤破甲，连击属性优秀，连爆流首选</td></tr>
+      <tr><td>昆仑镜</td><td>控制型对手 / 精英</td><td>减防控场，闪避系 PVE 用，加反伤</td></tr>
+      <tr><td>玄机册</td><td>后期试炼 / 精英</td><td>群体伤害 + 减疗，需 50 级以上；残阵幻境要 90 级</td></tr>
+      <tr><td>噬魂弓</td><td>连爆流</td><td>加攻 + 减防；断魂刃补暴伤</td></tr>
+      <tr><td>伏羲琴</td><td>续航</td><td>加治疗，配闪避反击系</td></tr>
+    </table>
+    <div class="note">全法宝属性叠加生效。普通试炼轩辕剑 + 昆仑镜，精英试炼玄机册。法相是另一套系统，见顶部「法相」页。</div>
+  </div>
+  <div class="card red">
+    <h2>法宝升级路线<span class="en">UPGRADE PATH</span></h2>
+    <p style="font-size:15px">法宝按这个路线练，优先这几个：</p>
+    <table style="margin-top:8px">
+      <tr><th style="width:48px">序</th><th style="width:118px">法宝</th><th>目标</th></tr>
+      <tr><td>1</td><td>缚龙索</td><td>30 级 · +连击</td></tr>
+      <tr><td>2</td><td>玄机册</td><td>30 级 · +连击</td></tr>
+      <tr><td>3</td><td>大宝剑</td><td>30 级 · +连击</td></tr>
+      <tr><td>4</td><td>太虚钟</td><td>30 级 · +连击</td></tr>
+      <tr><td>5</td><td>大宝剑 / 玄机册</td><td>再上 60 级</td></tr>
+    </table>
+    <div class="sec-label" style="margin-top:15px">法宝属性优先级</div>
+    <div class="chain">
+      <span>法宝连击 <i>＞</i></span><span>法宝封印 <i>＞</i></span><span>法宝抗连击 <i>＞</i></span><span>法宝抗封印</span>
+    </div>
+    <div class="note">全部法宝逐步升至 30 级；开启的两仪属性不符时执行逆转。<br>图鉴未收录的法宝，效果暂不列出。</div>
+  </div>
+  <div class="card">
+    <h2>阵法与晶石<span class="en">FORMATION</span></h2>
+    <ul>
+      <li>阵法优先碧水天罗阵，连击加成拉满附带破甲。</li>
+      <li>晶石：大石、中石用连击暴击属性，小石全部攻击属性；满级 12 级。</li>
+      <li>仙典：绝世品质最高，但很吃资源，适度培养即可。</li>
+    </ul>
+    <div class="note">阵法加修为快但战力虚，法宝和灵兽内丹加战力实在——资源紧张时优先后者。</div>
+  </div>
+</div>
+
+<div class="page" id="faxiang">
+  <div class="card">
+    <h2>法相是什么<span class="en">WHAT</span></h2>
+    <ul>
+      <li>法相是<b>防身位</b>部件：每个法相除基础生命/攻击/防御外，自带一条<b>专用抗性</b>，专门用来对冲某种流派。</li>
+      <li>同时<b>只能穿戴一个</b>，可随时更换。选谁不看战力高低，看<span class="hl">同大区什么流派多——谁多就抗谁</span>。</li>
+      <li>获取：商城<b>480 灵玉 / 个</b>；升级靠<b>法相残篇 / 法相心得</b>（斗法挑战产出）；升阶后专用属性随之提升（具体数值以游戏内面板为准）。</li>
+    </ul>
+    <div class="note">法相与法宝分属两套系统：法宝主输出（轩辕剑、昆仑镜等），法相主防御抗性（东皇钟、封魔剑等）。</div>
+  </div>
+  <div class="card">
+    <h2>七法相图鉴<span class="en">INDEX</span></h2>
+    <table>
+      <tr><th>法相</th><th>专用属性</th><th>克制 / 用途</th></tr>
+      <tr><td>阴阳五境</td><td>无额外属性</td><td>新手过渡，只加基础三围</td></tr>
+      <tr><td>精金仙尺</td><td>抗吸血</td><td>防对面吸血续航，打吸血流 / 吸血 BOSS</td></tr>
+      <tr><td>乾坤令</td><td>抗反击</td><td>防反击，连击流高频攻击时保节奏</td></tr>
+      <tr><td>紫金葫芦</td><td>抗连击</td><td>防连击爆发，克制连爆流 / 连击怪</td></tr>
+      <tr><td>雾虚镜</td><td>命中率</td><td>提升命中破闪避，克制闪避流（旧攻略写作「抗闪避」）</td></tr>
+      <tr><td>东皇钟</td><td>抗暴击</td><td>针对暴击，克制暴击流；纯闪避流的抗性补充</td></tr>
+      <tr><td>封魔剑</td><td>抗击晕</td><td>防被控打断，克制击晕 / 控制流</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>按流派选法相<span class="en">BY STYLE</span></h2>
+    <table>
+      <tr><th>流派</th><th>法相首选</th><th>要点</th></tr>
+      <tr><td>连爆流</td><td>紫金葫芦 / 雾虚镜</td><td>防连击反制、补命中；或按大区环境换</td></tr>
+      <tr><td>反暴抗击晕</td><td>东皇钟（抗暴）</td><td>对面击晕多则换封魔剑抗击晕</td></tr>
+      <tr><td>连击反击抗击晕</td><td>东皇钟 / 封魔剑</td><td>看同大区什么流派多；有饕餮时雾虚镜可不带</td></tr>
+      <tr><td>闪避抗暴击</td><td>东皇钟（抗暴）</td><td>闪避 + 抗暴双重防护，应对连爆穿甲</td></tr>
+      <tr><td>闪避抗击晕</td><td>封魔剑（抗击晕）</td><td>配约 150 面板闪避，不被控住</td></tr>
+      <tr><td>击晕命中</td><td>雾虚镜（命中）</td><td>命中是击晕前提；次选抗连、抗暴</td></tr>
+    </table>
+    <div class="note">此表由八派配置汇总而来，方便对照。<span class="hl">法相灵活调整，看大区环境</span>——不一定照抄，谁多就抗谁。</div>
+  </div>
+  <div class="card">
+    <h2>升级与精修<span class="en">UPGRADE</span></h2>
+    <table>
+      <tr><th>项目</th><th>材料 / 消耗</th><th>说明</th></tr>
+      <tr><td>法相升级</td><td>法相残篇、法相心得</td><td>斗法挑战胜利产出；每日 21:00、每周日 21:00 结算</td></tr>
+      <tr><td>法相精修</td><td>法相精华 ×10 / 次</td><td>精华 200 灵玉购买；建议优先储备灵玉购置天财地宝</td></tr>
+      <tr><td>精修属性</td><td>随机</td><td>吸血、连击、击晕、反击、暴击、抵抗灵兽</td></tr>
+    </table>
+    <div class="note">精修属性可<b>重置</b>，仅返还部分材料，等级越高损耗越大。<span class="hl">属性不合宜时应在前期及时重设</span>，建议一次确定方向。</div>
+  </div>
+</div>
+
+<div class="page" id="shentong">
+  <div class="card">
+    <h2>神通规则<span class="en">DIVINATION</span></h2>
+    <p style="font-size:15px">神通分<span class="hl">天、地、人三卦</span>，每卦各带一个；品质分<b>橙、红两档</b>。同色凑齐可开启共鸣，前期使用系统赠送的橙过渡，后期逐步更换为红。</p>
+    <div class="kv" style="margin-top:9px">
+      <div class="k">天卦</div><div class="v">橙 武圣 / 红 贯日（白虹贯日）</div>
+      <div class="k">地卦</div><div class="v">橙 龙神 / 红 凤凰（凤凰血脉）</div>
+      <div class="k">人卦</div><div class="v">橙 武圣 / 红 寒冰（寒冰符印）</div>
+    </div>
+    <div class="note">以上橙红搭配为玩家攻略原文。先用系统给的直接凑 3 橙（红）开共鸣，再按流派换。精英试炼：人寒冰 + 玄机册 + 极度深寒。</div>
+  </div>
+
+  <div class="card">
+    <h2>神通图鉴 · 按颜色<span class="en">BY COLOR</span></h2>
+    <div class="grp" style="border-left-color:var(--cinnabar);margin-top:4px">红色神通 <span class="tag red">红</span></div>
+    <table>
+      <tr><th style="width:88px">神通</th><th>技能与效果</th><th style="width:76px">适配</th></tr>
+      <tr><td><b>贯日</b><br>天卦</td><td>白虹贯日：高额额外伤害、连击加成</td><td>连击 / 连爆</td></tr>
+      <tr><td><b>凤凰</b><br>地卦</td><td>凤凰血脉：爆伤与生存免伤</td><td>通用免伤 / 闪避</td></tr>
+      <tr><td><b>寒冰</b><br>人卦</td><td>寒冰符印：冰冻控制，需五星以上</td><td>控制 / 残阵 11-20</td></tr>
+    </table>
+
+    <div class="grp" style="margin-top:16px">橙色神通 <span class="tag gold">橙</span></div>
+    <table>
+      <tr><th style="width:88px">神通</th><th>定位</th><th style="width:76px">用途</th></tr>
+      <tr><td><b>武圣</b><br>天卦 / 人卦</td><td>暴击向；公开资料中天卦、人卦均列橙武圣，两个卦位均可装配</td><td>前期过渡</td></tr>
+      <tr><td><b>龙神</b><br>地卦</td><td>抗暴向；与红色凤凰同为地卦位</td><td>前期过渡</td></tr>
+    </table>
+    <div class="note">橙色多为系统赠送，作用是先凑齐 3 橙开共鸣过渡，后期换成红。上表定位只写方向，<b>具体数值以游戏内神通面板为准</b>。</div>
+    <div class="note">另有部分神通名（天龙祖 / 天武圣 / 天怪力 / 地长生 / 噬金鬼火 / 武圣秘术 / 乌金 / 玄冥 等）仅见于推广类文章，品质与效果缺乏可靠出处，<b>不予收录</b>；其中「驭兽乱舞」与「人驭兽」是否为同一神通尚待核实。<br>公开资料可交叉核实的仅上表 <b>5 个名称</b>（红 3 / 橙 2，橙色武圣占两个装配位）。<span class="hl">完整颜色、名称与效果以游戏内神通图鉴为准。</span></div>
+  </div>
+
+  <div class="card">
+    <h2>按流派选神通<span class="en">BY BUILD</span></h2>
+    <table>
+      <tr><th style="width:104px">场景</th><th>天卦</th><th>地卦</th><th>人卦</th></tr>
+      <tr><td>连击 / 连爆</td><td>贯日</td><td>凤凰</td><td>武圣</td></tr>
+      <tr><td>暴击</td><td>武圣</td><td>龙神</td><td>寒冰</td></tr>
+      <tr><td>闪避</td><td>贯日</td><td>凤凰</td><td>寒冰</td></tr>
+      <tr><td>推山海</td><td>+攻击</td><td>+攻击</td><td><b>人驭兽</b></td></tr>
+      <tr><td>残阵 11-20 / 精英</td><td>—</td><td>—</td><td><b>人寒冰 5 星+</b></td></tr>
+    </table>
+    <div class="note">前三行为通行搭配，以游戏内实际为准；后两行为推山海与残阵的专用配置：推山海人卦取「人驭兽」、其余卦位取 + 攻击，残阵 11-20 / 精英试炼人卦取「人寒冰 5 星+」。未列卦位不作补充。</div>
+  </div>
+
+  <div class="card">
+    <h2>共鸣与星级<span class="en">RESONANCE</span></h2>
+    <ul>
+      <li>三卦各装配一个神通，<b>优先凑齐 3 橙（红）开启共鸣</b>；前期使用系统赠送的神通过渡即可。</li>
+      <li>寒冰符印（人卦红）需<b>五星以上</b>才发挥冰冻控制。</li>
+      <li>残阵 11-20 与精英试炼的实测门槛：<b>人寒冰 5 星+</b>，详见「推山海 · 残阵」页。</li>
+      <li>共鸣具体加成、升星材料与等级，<b>以游戏内神通面板为准</b>——公开资料中的百分比相互矛盾，不予收录。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>残阵幻境 11 层后<span class="en">TRIAL</span></h2>
+    <div class="kv">
+      <div class="k">核心思路</div><div class="v">冰冻锁怪控场，灵宠打主力，真意补伤害</div>
+      <div class="k">套装</div><div class="v">暴击 + 抗击晕，暴击越高越好，最好带真意</div>
+      <div class="k">流派</div><div class="v">反暴 / 晕暴 / 反晕 / 纯暴（不带连击）</div>
+      <div class="k">灵宠</div><div class="v">古剑灵 + 满血脉金乌，副宠可带变异青鸾</div>
+      <div class="k">器灵</div><div class="v">古灵精怪 + 神龙天女 + 地灵；扛不住换百花仙子</div>
+      <div class="k">仙术</div><div class="v">绝技天罡正气/极度深寒、心法暴炎之盾、御灵灵气赐福、身法回天真气</div>
+      <div class="k">法宝</div><div class="v">90 级玄机册（逆转驱散）</div>
+      <div class="k">法相</div><div class="v">优先堆命中</div>
+    </div>
+    <div class="note">10 层前使用闪避流；11 层后改用反暴 / 反晕体系。山海挑战采用闪避 + 抗击晕组合，适配大部分关卡。</div>
+  </div>
+</div>
+
+<div class="page" id="shanhai">
+  <div class="card red">
+    <h2>推山海 · 锁血反击<span class="en">MOUNTAIN &amp; SEA</span></h2>
+    <p>核心条件：<span class="hl">使 Boss 首次攻击的伤害恰好触发浴血金身被动</span>。满足该条件后，反击 + 抗击晕体系只需触发一次反击，即可通过玄鸟双暴恢维持血量。</p>
+    <div class="note" style="margin-top:10px">以下为两套并列配置，可依据现有灵兽条件选用。</div>
+  </div>
+
+  <div class="card">
+    <h2>配置一 · 四功法反击锁血<span class="en">SETUP A</span></h2>
+    <div class="grp" style="margin-top:6px">配置清单</div>
+    <div class="sh-list">
+      <div class="sh-item"><div class="lb">功法</div><div class="tx">4 功法：<b>青元 + 血炼 + 灵蝶 + 千幻</b><div class="sub">全堆抗击晕</div></div></div>
+      <div class="sh-item"><div class="lb">器灵</div><div class="tx">红魔王子 + 百花 + 炎炽</div></div>
+      <div class="sh-item"><div class="lb">装备</div><div class="tx">流派：反击 200 + 抗击晕</div></div>
+      <div class="sh-item"><div class="lb">仙术</div><div class="tx">51 剑指（双攻击）+ 51 倒转（双暴）+ 真元（双强治疗）+ <b>浴血金身（双反击 · 核心仙术）</b></div></div>
+      <div class="sh-item"><div class="lb">阵法</div><div class="tx">生命晶石全部替换为攻击晶石（一阶即可）<div class="sub">调整后进入山海，验证能否承受 Boss 首次攻击</div></div></div>
+      <div class="sh-item"><div class="lb">法宝</div><div class="tx">大宝剑</div></div>
+      <div class="sh-item"><div class="lb">神通</div><div class="tx">人驭兽；其余卦位选 + 攻击</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>核心思路与配置要点<span class="en">KEY POINTS</span></h2>
+    <div class="core-box" style="font-size:15.5px">进入山海后，需验证能否承受 Boss 首次攻击，并使该次伤害<span class="hl">恰好触发浴血金身被动</span>。<br>反击 + 抗击晕体系只需触发一次反击，即可通过玄鸟双暴恢维持血量。</div>
+    <div class="grp" style="margin-top:14px">诀要</div>
+    <ul class="decision">
+      <li>若无法承受首次攻击，逐步将攻击晶石换回生命晶石。</li>
+      <li>4 功法用于叠加多重增益，降低玄鸟减伤与浴血金身被驱散的影响。</li>
+      <li>大宝剑与人驭兽用于提高容错，避免被 Boss 灵宠单次攻击击杀。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>配置二 · 主玄武副玄鸟<span class="en">SETUP B</span></h2>
+    <p style="font-size:15px">持有玄武时的替代方案，以单暴恢冲层：</p>
+    <div class="sh-list" style="margin-top:8px">
+      <div class="sh-item"><div class="lb">洗练</div><div class="tx">玄鸟洗出<b>暴击恢复</b></div></div>
+      <div class="sh-item"><div class="lb">面板</div><div class="tx">控制<b>生命值 / 攻击力</b>的比例在 17 以内</div></div>
+      <div class="sh-item"><div class="lb">上限</div><div class="tx">单暴恢上限可达<b>山海 293</b></div></div>
+      <div class="sh-item"><div class="lb">灵兽</div><div class="tx">主玄武 · 副玄鸟</div></div>
+    </div>
+    <div class="note">该配置目前仅确认上述四项。</div>
+  </div>
+
+  <div class="card">
+    <h2>残阵幻境<span class="en">TRIAL</span></h2>
+    <div class="core-box" style="font-size:15.5px">残阵 1-10 <b>沿用推山海配置</b>。</div>
+    <div class="grp" style="margin-top:15px">残阵 11-20 和 精英试炼</div>
+    <p style="font-size:15px">需满足以下条件：</p>
+    <div class="kv" style="margin-top:8px">
+      <div class="k">玄机册</div><div class="v">50+</div>
+      <div class="k">法宝连击</div><div class="v">50+</div>
+      <div class="k">攻击面板</div><div class="v">110w+</div>
+      <div class="k">人寒冰</div><div class="v">5 星+</div>
+    </div>
+    <div class="core-box" style="margin-top:12px">满足以上条件即可开始挑战。</div>
+    <div class="note">以上门槛以游戏内实际数据为准。</div>
+  </div>
+</div>
+
+<div class="page" id="lucky">
+  <div class="card red">
+    <h2>幸运大转盘<span class="en">LUCKY DRAW</span></h2>
+    <p style="font-size:17px">从全宗同门里转出 <b>5 位</b>，成为<span class="hl">本周长老</span>。每位同门只会被抽出一次，抽满即止。</p>
+    <div class="wheel-stat"><span>同门 <b id="statTotal">16</b> 位</span><span>已抽 <b id="statDone">0</b> / 5</span><span>剩余 <b id="statLeft">16</b> 位</span></div>
+    <div class="wheel-wrap">
+      <div class="wheel-pin"></div>
+      <canvas id="wheel" width="960" height="960"></canvas>
+      <div class="wheel-hub" id="hub">转</div>
+    </div>
+    <div style="text-align:center">
+      <button class="spin-btn" id="spinBtn">转动转盘</button>
+      <button class="mini-btn" id="spinAllBtn">一键抽满 5 位</button>
+      <button class="mini-btn" id="resetBtn">重新抽选</button>
+    </div>
+    <div class="note" id="spinMsg" style="text-align:center;margin-top:10px">点「转动转盘」逐位抽出，或一键抽满；点转盘中心的「转」也可以。</div>
+  </div>
+
+  <div class="card">
+    <h2>本周长老<span class="en">ELDERS</span></h2>
+    <div class="note" id="drawMeta" style="margin-top:0">尚未抽选，点上方「转动转盘」开始。</div>
+    <div class="elder-grid" id="elderGrid" style="margin-top:10px"></div>
+    <div style="margin-top:11px;text-align:center"><button class="mini-btn" id="copyBtn">复制名单</button></div>
+    <div class="note">名单可直接发布至宗门群。抽选结果仅存于本机浏览器，下周使用「重新抽选」重置。</div>
+  </div>
+
+  <div class="card">
+    <h2>同门名录<span class="en">ROSTER</span></h2>
+    <p style="font-size:17px">宗门 <b>弑神归来</b>，满员 18 人；已录入 <b>16 位</b>，其余 2 位可在下方末尾补充（每行一个昵称）。</p>
+    <textarea id="roster" spellcheck="false"></textarea>
+    <div style="margin-top:9px"><button class="mini-btn" id="saveRoster">更新名录</button></div>
+    <div class="note">名录按游戏内宗门列表逐字录入，特殊字符需核对：<b>时光晚星丶 / 乱砍ad乱伐 / 幸运值MAX / 112U</b>。<br>现任长老共 5 位：无限套娃、弑神奈斯、王道九、乱砍ad乱伐、泡泡儿；抽出的 5 位即本周长老。<br>名录仅存于本机浏览器，换设备不同步；修改名录将清空本周抽选结果。</div>
+  </div>
+</div>
+
+<div class="page" id="detail"></div>
+
+<footer>
+  <span class="ft-clan">弑神归来</span>
+  宗门攻略秘录 · 本攻略依据多来源资料整理编排，数据与机制以游戏内为准。<br>
+  游戏版本更迭较快，数值与机制以游戏内实际为准。
+</footer>
+</div>
+
+<script>
+(function(){
+  var FLOWS = [
+    {
+      n:'一 · 连爆流', en:'CRIT BURST', tag:'高爆发 · 连击暴击', red:true,
+      core:'连击率日常跟自身等级数值一致即可（等级多少堆多少）；打异兽要 120+、降魔要 140+，按目标玩法拉高；其余投向暴击、爆伤，暴击判定无视闪避。',
+      grid:[
+        ['相','法相','紫金葫芦 / 雾虚镜','防连击、补命中'],
+        ['宝','法宝','轩辕剑','打 BOSS；噬魂弓备选'],
+        ['诀','功法','青云剑诀 / 奔雷一击','4 件套或 2+2；奔雷堆暴伤'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','古剑灵','玄鸟 / 玄武；云翅鸟过渡']
+      ],
+      spirit:['帝血弑天','银翼神枪','剑魂道尊'],
+      spiritNote:'后期换幻雷天神；绿野仙灵 + 金蛇瑶光可强化暴击。',
+      st:['天龙祖 / 贯日','地凤凰（免伤）','驭兽乱舞'],
+      art:[['绝技','腥风血雨'],['心法','倒转乾坤'],['御灵','灵气赐福'],['身法','破杀千里']],
+      artNote:'身法配反击词条。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','先手有益'],['生命','够用即可'],['攻击','主堆暴击爆伤'],['防御','不优先']],
+      counter:'克：高闪避阵容（暴击无视闪避）。怕：反击流、抗暴队。',
+      scene:'适用于 PVE 与开荒阶段。',
+      tip:'连击率日常跟自身等级数值一致即可；打异兽要 120+、降魔要 140+，按玩法目标拉高，不足会断档。'
+    },
+    {
+      n:'二 · 闪避流', en:'EVADE', tag:'越级 / PVP', red:false,
+      core:'主堆闪避，同时兼顾生命、减伤。核心是「闪避即续航 + 反击」。',
+      grid:[
+        ['相','法相','—','随版本自选'],
+        ['宝','法宝','昆仑镜','反伤；伏羲琴治疗'],
+        ['诀','功法','灵蝶闪','4 件套，半血闪避翻倍'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','幽冥蛟','闪避群反；云翅鸟过渡']
+      ],
+      spirit:['绝命乐师','古灵舞者','剑逍遥'],
+      spiritNote:'古灵舞者闪避 + 吸血；剑逍遥闪避后反击。',
+      st:['天龙祖','地凤凰','驭兽乱舞'],
+      art:[['绝技','天罡正气'],['心法','倒转乾坤'],['御灵','真元护体'],['身法','护体神雷']],
+      artNote:'身法配闪避词条。循环机制：灵蝶闪 → 闪避回血反伤 → 云翅鸟假死 → 幽冥蛟群反 → 古灵舞者吸血。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','先手有益'],['生命','兼顾生存'],['攻击','靠反击输出'],['防御','减伤优先']],
+      counter:'克：连击、低速站桩。怕：必中、超高命中、饕餮吞闪避、控制链。',
+      scene:'越级爬塔、PVP、应对控制型对手。',
+      tip:'主堆闪避，兼顾生命减伤；打高命中对手（饕餮、飞龙在天）要另补抗暴或抗击晕。'
+    },
+    {
+      n:'三 · 连晕流', en:'STUN CHAIN', tag:'前期推图 · 过渡', red:false,
+      core:'主连击副击晕，打架则主击晕；连击是击晕的触发器。',
+      grid:[
+        ['相','法相','—','随版本自选'],
+        ['宝','法宝','玄机册','补控（攻略未指定）'],
+        ['诀','功法','千幻迷魂','4 件套，可配青云剑诀'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','玄武','金乌 / 玄鸟；朱雀延控']
+      ],
+      spirit:['爱神翼姬','幻雷天神','帝血弑天'],
+      spiritNote:'诡术妖狐、火狐妖姬补击晕；帝血弑天做连击发动机。',
+      st:['天位伤害类','—','—'],
+      art:[['绝技','天罡正气 / 极度深寒'],['心法','飞龙在天 / 倒转乾坤'],['御灵','—'],['身法','—']],
+      artNote:'弑心封印可降对面全抵抗。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','先手控关键'],['生命','站住即可'],['攻击','控制为主'],['防御','不优先']],
+      counter:'克：慢速阵容、无抗晕阵容。怕：后期 BOSS 抗晕、开场晕失败被反打。',
+      scene:'前期推图过渡，PVP 冲榜。',
+      tip:'爆发不足，控制链一处短板就断，后期需要转型。'
+    },
+    {
+      n:'四 · 反暴抗击晕流', en:'COUNTER', tag:'反制暴击', red:true,
+      core:'不堆输出，堆反击 + 抗暴 + 抗击晕 + 吸血。让对面的暴击和击晕全部落空，再用反击把伤害还回去。',
+      grid:[
+        ['相','法相','东皇钟','抗暴击，堵暴击判定'],
+        ['宝','法宝','伏羲琴 / 昆仑镜','治疗、反伤；不堆输出'],
+        ['诀','功法','青云剑诀','4 件套，生存优先'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','玄武','扛伤；幽冥蛟闪反']
+      ],
+      spirit:['剑魂道尊','西门使者','焰舞影'],
+      spiritNote:'核心为剑魂道尊（暴击后 +20% 攻击、持续 3 回合）+ 西门使者；焰舞影补反击吸血与抗击晕，西门使者具体效果以游戏内为准。',
+      st:['—','地凤凰（免伤）','寒冰（补控）'],
+      art:[['绝技','天罡正气'],['心法','倒转乾坤'],['御灵','真元护体 / 五毒朱砂'],['身法','回天真气']],
+      artNote:'部分攻略把心法位写作「暴炎之盾」，游戏内未核实，以实际为准。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','不抢先手'],['生命','主堆续航'],['攻击','靠反击输出'],['防御','抗暴抗晕优先']],
+      counter:'克：暴击流、击晕控制队。怕：驱散（清吸血层数）、高命中连击。',
+      scene:'斗法打高战暴击队，残阵幻境 11 层后反暴/反晕体系。',
+      tip:'精髓是「属性对冲」：对面堆什么你就抗什么，靠吸血把消耗战拖成自己的胜利。'
+    },
+    {
+      n:'五 · 连击反击抗击晕流', en:'COUNTER CHAIN', tag:'连击反击', red:true,
+      core:'连击做发动机，反击做兜底输出，抗击晕保证循环不断档。功法、装备同时盯暴击和命中两个词条。',
+      grid:[
+        ['相','法相','东皇钟 / 封魔剑','抗暴或抗击晕，看大区'],
+        ['宝','法宝','轩辕剑','噬魂弓备选'],
+        ['诀','功法','青云剑诀','4 件套 + 奔雷保连击'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','饕餮','吞 60% 最高属性']
+      ],
+      spirit:['焰舞影','帝血弑天','剑魂道尊'],
+      spiritNote:'幻雷天神可换；控制型补古灵精怪。',
+      st:['武圣 / 贯日','龙神 / 凤凰','武圣 / 寒冰'],
+      art:[['绝技','极度深寒'],['心法','疾风突斩'],['御灵','灵气赐福'],['身法','游龙身法']],
+      artNote:'疾风突斩是连击流神技。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','命中优先'],['生命','够用即可'],['攻击','连击反击主堆'],['防御','抗击晕兜底']],
+      counter:'克：闪避流（饕餮吞闪避）、暴击流（吞暴击越打越强）、同流派内战。怕：强控链断节奏。',
+      scene:'跨服、同战力内战、打闪避和暴击队。',
+      tip:'饕餮此消彼长：将对手最高属性的 60% 转移至自身。对阵闪避流时功法装备堆命中、法相带命中。'
+    },
+    {
+      n:'六 · 闪避抗暴击流', en:'EVADE + ANTICRIT', tag:'抗暴', red:false,
+      core:'闪避 + 抗暴双堆。暴击判定不看闪避，纯闪避流会被连爆穿，抗暴就是专门补这个洞。',
+      grid:[
+        ['相','法相','东皇钟','抗暴，补闪避漏洞'],
+        ['宝','法宝','昆仑镜','伏羲琴补治疗'],
+        ['诀','功法','灵蝶闪','4 件套，洗抗暴词条'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','幽冥蛟','玄武 / 麒麟副宠']
+      ],
+      spirit:['绝命乐师','古灵舞者','剑逍遥'],
+      spiritNote:'对面控制多可把剑逍遥换鬼谷尊皇。',
+      st:['—','地凤凰（免伤）','寒冰（补控）'],
+      art:[['绝技','天罡正气'],['心法','倒转乾坤'],['御灵','真元护体'],['身法','护体神雷']],
+      artNote:'飞升仙界参考：4 阶抗击晕法相、面板闪避约 150，器灵换帝血 + 古灵精怪 + 剑逍遥，仙术极度深寒 + 倒转 + 真元 + 游龙身法。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','先手有益'],['生命','防暴击核心'],['攻击','靠反伤输出'],['防御','抗暴关键']],
+      counter:'克：连爆流、暴击速杀。怕：命中流、必中机制、饕餮。',
+      scene:'越级爬塔、PVP 防暴击、飞升仙界高难本。',
+      tip:'「闪避 + 抗暴」双重防护，应对可无视闪避的穿透暴击队。'
+    },
+    {
+      n:'七 · 闪避抗击晕流', en:'EVADE + ANTISTUN', tag:'应对控制', red:false,
+      core:'高闪避 + 抗击晕，应对控制频率高的 BOSS。不让控住，就不掉血。',
+      grid:[
+        ['相','法相','封魔剑','抗击晕，配面板闪避'],
+        ['宝','法宝','昆仑镜','反伤；伏羲琴治疗'],
+        ['诀','功法','灵蝶闪','4 件套 + 抗击晕词条'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','幽冥蛟','玄武 / 云翅鸟']
+      ],
+      spirit:['绝命乐师','鬼谷尊皇','剑逍遥'],
+      spiritNote:'后期保留乐师、逍遥，其余换帝血弑天。',
+      st:['天龙祖','地凤凰','驭兽乱舞'],
+      art:[['绝技','七星唤灵'],['心法','倒转乾坤'],['御灵','五毒朱砂 / 真元护体'],['身法','护体神雷']],
+      artNote:'七星唤灵无则换其他输出绝技。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','被控也能续'],['生命','主堆续航'],['攻击','靠反击输出'],['防御','抗击晕核心']],
+      counter:'克：红毛怪、控制型 BOSS、高频控制队。怕：必中、超长控链。',
+      scene:'应对控制型对手、山海挑战、控制副本。',
+      tip:'4 阶抗击晕法相 + 约 150 面板闪避，是不被控住的两道保险。'
+    },
+    {
+      n:'八 · 击晕命中流（罚站仙术流）', en:'PERMASTUN', tag:'PVP 罚站', red:false,
+      core:'主堆击晕，法相首选命中（次选抗连或抗暴）。命中为击晕生效的前提；命中不足时击晕无法生效。',
+      grid:[
+        ['相','法相','雾虚镜','命中，击晕的前提'],
+        ['宝','法宝','玄机册','补控；轩辕剑补输出'],
+        ['诀','功法','千幻迷魂','4 件套，抢控制'],
+        ['阵','法天象地','—','随版本自选'],
+        ['身','幻身','—','幻化形象，随版本自选'],
+        ['兽','灵兽','麒麟','天狐 / 夜魇狮 / 噬金虫']
+      ],
+      spirit:['古灵精怪','帝血弑天','诡术妖姬'],
+      spiritNote:'击晕低就把帝血换火狐妖姬；没核心用爱神之翼、石榴姐补。',
+      st:['天位伤害类','—','寒冰（强化控制）'],
+      art:[['绝技','天罡正气'],['心法','飞龙在天'],['御灵','真元护体'],['身法','游龙身法']],
+      artNote:'以上为麒麟主宠配置。非麒麟：天罡 + 飞龙 + 灵气赐福 + 回天真气；无天罡：万蛊蚀天 + 飞龙 + 灵气赐福 + 回天真气。',
+      mood:'—（攻略未指定）',
+      attrs:[['速度','先手控制'],['生命','站住即可'],['攻击','击晕为核心'],['防御','不优先']],
+      counter:'克：回血流、慢速阵容。怕：闪避、抗击晕。',
+      scene:'试炼 1-6 图、竞技场持续控制、对阵回血阵容。',
+      tip:'每两回合释放一次飞龙、击晕持续两回合；控制链成型后可持续压制对手，开场击晕未命中或对手闪避较高时控制链即中断。'
+    }
+  ];
+
+  var btns = document.querySelectorAll('#nav button');
+  var pages = document.querySelectorAll('.page');
+  var detailEl = document.getElementById('detail');
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderDetail(n){
+    var f = FLOWS[n-1];
+    if(!f) return;
+    var h = '<div class="panel">';
+    h += '<div class="panel-hd"><button class="back" id="backBtn">← 八派</button>化身详解</div>';
+    h += '<div class="panel-body">';
+    h += '<div class="panel-title"><b>'+esc(f.n)+'</b><span class="en">'+esc(f.en)+'</span><span class="tag '+(f.red?'red':'dai')+'">'+esc(f.tag)+'</span></div>';
+    h += '<div class="core-box">'+esc(f.core)+'</div>';
+    h += '<div class="sec-label">核心六格</div><div class="slot-grid six">';
+    f.grid.forEach(function(g,i){
+      h += '<div class="slot big s'+(i%3)+'"><div class="hd"><div class="ic">'+esc(g[0])+'</div><div class="k">'+esc(g[1])+'</div></div><div class="v">'+esc(g[2])+'</div><div class="d">'+esc(g[3])+'</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="sec-label">器灵 <small>三格</small></div><div class="slot-grid">';
+    f.spirit.forEach(function(s,i){
+      h += '<div class="slot s'+i+'"><div class="ic">灵</div><div class="v">'+esc(s)+'</div></div>';
+    });
+    h += '</div><div class="note" style="margin-top:8px">'+esc(f.spiritNote)+'</div>';
+    h += '<div class="sec-label red">神通 <small>天 · 地 · 人</small></div><div class="slot-grid">';
+    ['tian','di','ren'].forEach(function(c,i){
+      h += '<div class="slot '+c+'"><div class="ic">'+['天','地','人'][i]+'</div><div class="v">'+esc(f.st[i])+'</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="sec-label">仙术 <small>绝技 · 心法 · 御灵 · 身法</small></div><div class="slot-grid four">';
+    f.art.forEach(function(a,i){
+      h += '<div class="slot s'+(i%3)+'"><div class="ic">'+['绝','心','御','身'][i]+'</div><div class="k">'+esc(a[0])+'</div><div class="v">'+esc(a[1])+'</div></div>';
+    });
+    h += '</div><div class="note" style="margin-top:8px">'+esc(f.artNote)+'</div>';
+    h += '<div class="sec-label">意境</div><div class="slot-grid"><div class="slot s1"><div class="ic">意</div><div class="v">'+esc(f.mood)+'</div></div></div>';
+    h += '<div class="sec-label">属性倾向</div><div class="attr-grid">';
+    f.attrs.forEach(function(a){
+      h += '<div class="attr"><div class="k">'+esc(a[0])+'</div><div class="v">'+esc(a[1])+'</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="sec-label red">克制 · 场景 · 要点</div>';
+    h += '<div class="core-box">'+esc(f.counter)+'</div>';
+    h += '<div class="core-box" style="border-left-color:var(--dai)">'+esc(f.scene)+'</div>';
+    h += '<div class="core-box" style="border-left-color:var(--gold)">'+esc(f.tip)+'</div>';
+    h += '<div class="panel-note">面板为攻略整理示意 · 属性栏为养成倾向，非游戏内实测数值 · 版本以游戏内为准</div>';
+    h += '</div></div>';
+    detailEl.innerHTML = h;
+    document.getElementById('backBtn').onclick = function(){ go('liu', true); };
+  }
+
+  function go(id, pushHash){
+    var target = null;
+    var el = null;
+    if(id.indexOf('detail-') === 0){
+      var num = parseInt(id.split('-')[1], 10);
+      if(num >= 1 && num <= 8){
+        renderDetail(num);
+        el = detailEl;
+        target = document.querySelector('#nav button[data-p="liu"]');
+      } else { id = 'liu'; }
+    }
+    btns.forEach(function(x){
+      if (x.getAttribute('data-p') === id) target = x;
+      x.classList.remove('on');
+    });
+    pages.forEach(function(x){ x.classList.remove('on'); });
+    if (target){
+      target.classList.add('on');
+      var navEl = document.getElementById('nav');
+      if (navEl){
+        var want = target.offsetLeft - (navEl.clientWidth - target.offsetWidth) / 2;
+        navEl.scrollLeft = want < 0 ? 0 : want;
+      }
+    }
+    if (!el) el = document.getElementById(id);
+    if (el) el.classList.add('on'); else return;
+    if (pushHash && history.replaceState) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+
+  var names = ['连爆流','闪避流','连晕流','反暴抗击晕流','连击反击抗击晕流','闪避抗暴击流','闪避抗击晕流','击晕命中流'];
+  document.querySelectorAll('#liu .card').forEach(function(card){
+    var h2 = card.querySelector('h2');
+    if(!h2) return;
+    var idx = -1;
+    for(var i=0;i<names.length;i++){ if(h2.textContent.indexOf(names[i]) >= 0){ idx = i; break; } }
+    if(idx < 0) return;
+    var btn = document.createElement('button');
+    btn.className = 'detail-btn';
+    btn.textContent = '查看化身配置 →';
+    (function(n){ btn.onclick = function(){ go('detail-'+n, true); }; })(idx+1);
+    card.appendChild(btn);
+  });
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ go(b.getAttribute('data-p'), true); });
+  });
+  window.addEventListener('hashchange', function(){
+    go(location.hash.replace('#','') || 'home', false);
+  });
+  go(location.hash.replace('#','') || 'home', false);
+  if(location.hash){
+    var fixScroll = function(){ window.scrollTo(0,0); };
+    window.addEventListener('load', fixScroll);
+    setTimeout(fixScroll, 0);
+    setTimeout(fixScroll, 80);
+    setTimeout(fixScroll, 300);
+  }
+})();
+</script>
+
+<script>
+/* ===== 幸运大转盘 ===== */
+(function(){
+  var canvas = document.getElementById('wheel');
+  if(!canvas) return;
+  var DEFAULT = ['无限套娃','弑神奈斯','王道九','乱砍ad乱伐','泡泡儿','轩辕开心','湖南鹏哥','幸运值MAX','时光晚星丶','穷人一家亲','弑神生花','武侯卧龙','弑神大诸葛','112U','杨皮皮','星程'];
+  var KR='sq_lucky_roster_v1', KW='sq_lucky_win_v1', KD='sq_lucky_date_v1';
+  var COLORS=['#f7f2e6','#e7e0cd','#f3e2db','#e0ebe5','#f1e7d0','#e5e8ef','#f6ead9','#e3eae1'];
+  var names=[], winners=[], remaining=[], rotation=0, busy=false, auto=false, drawDate='';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+
+  function load(){
+    var s=ls(KR);
+    names = s ? s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean) : DEFAULT.slice();
+    $('roster').value=names.join('\n');
+    try{ var w=JSON.parse(ls(KW)||'[]'); winners=w.filter(function(x){return names.indexOf(x)>=0;}).slice(0,5); }catch(e){ winners=[]; }
+    drawDate=ls(KD)||'';
+    remaining=names.filter(function(x){return winners.indexOf(x)<0;});
+  }
+  function save(){
+    ls(KW, JSON.stringify(winners));
+    ls(KD, winners.length ? today() : '');
+    drawDate = winners.length ? today() : '';
+  }
+  function drawWheel(){
+    var ctx=canvas.getContext('2d'), W=canvas.width, S=W/640, cx=W/2, cy=W/2, r=W/2-10*S;
+    ctx.clearRect(0,0,W,W);
+    if(!names.length) return;
+    var seg=360/names.length, pad=30*S, hubR=78*S, maxW=r-pad-hubR;
+    var FONT='"Songti SC","SimSun",serif';
+    for(var i=0;i<names.length;i++){
+      var a0=(i*seg-90)*Math.PI/180, a1=((i+1)*seg-90)*Math.PI/180;
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a0,a1); ctx.closePath();
+      ctx.fillStyle=COLORS[i%COLORS.length]; ctx.fill();
+      ctx.strokeStyle='#cfc6b2'; ctx.lineWidth=2*S; ctx.stroke();
+      var got=winners.indexOf(names[i])>=0;
+      ctx.save(); ctx.translate(cx,cy);
+      var mid=((i+0.5)*seg-90)*Math.PI/180;
+      ctx.rotate(mid); ctx.textBaseline='middle'; ctx.lineJoin='round';
+      var fs=32*S;
+      ctx.font='700 '+fs+'px '+FONT;
+      var tw=ctx.measureText(names[i]).width;
+      if(tw>maxW){ fs=Math.max(22*S, fs*maxW/tw); ctx.font='700 '+fs+'px '+FONT; tw=ctx.measureText(names[i]).width; }
+      var flip=(mid>Math.PI/2 && mid<Math.PI*1.5);
+      if(flip){ ctx.rotate(Math.PI); ctx.textAlign='left'; } else { ctx.textAlign='right'; }
+      var x=flip?-(r-pad):(r-pad);
+      ctx.lineWidth=3*S; ctx.strokeStyle='rgba(255,252,243,.92)';
+      ctx.strokeText(names[i],x,0);
+      ctx.fillStyle=got?'#8f8875':'#1e1c18';
+      ctx.fillText(names[i],x,0);
+      if(got){
+        ctx.strokeStyle='#8f8875'; ctx.lineWidth=2*S;
+        ctx.beginPath(); ctx.moveTo(flip?x:x-tw,0); ctx.lineTo(flip?x+tw:x,0); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  function renderElders(){
+    var h='';
+    for(var i=0;i<5;i++){
+      var w=winners[i];
+      h+='<div class="elder-row '+(w?'filled':'')+'"><div class="no">'+(i+1)+'</div><div class="nm">'+esc(w||'待抽')+'</div></div>';
+    }
+    $('elderGrid').innerHTML=h;
+    $('drawMeta').textContent = winners.length ? ('抽选日期：'+drawDate+' · 已抽出 '+winners.length+' 位') : '尚未抽选，点上方「转动转盘」开始。';
+  }
+  function renderStat(){
+    $('statTotal').textContent=names.length;
+    $('statDone').textContent=winners.length;
+    $('statLeft').textContent=remaining.length;
+    var full=winners.length>=5;
+    $('spinBtn').disabled=full||busy;
+    $('spinAllBtn').disabled=full||busy;
+    $('spinBtn').textContent=full?'本周已抽满':'转动转盘';
+  }
+  function setMsg(html){ $('spinMsg').innerHTML=html; }
+  function lock(b){
+    busy=b; renderStat();
+    $('resetBtn').disabled=b; $('saveRoster').disabled=b; $('copyBtn').disabled=b;
+  }
+  function spinOne(dur){
+    return new Promise(function(resolve){
+      if(winners.length>=5 || !remaining.length){ resolve(null); return; }
+      lock(true);
+      var win=remaining[Math.floor(Math.random()*remaining.length)];
+      var idx=names.indexOf(win), seg=360/names.length;
+      var target=(idx+0.5)*seg + (Math.random()-0.5)*seg*0.45;
+      var mod=((360-target)%360+360)%360;
+      var cur=((rotation%360)+360)%360;
+      rotation += 360*5 + mod - cur;
+      canvas.style.transition='transform '+(dur/1000)+'s cubic-bezier(.12,.75,.15,1)';
+      void canvas.offsetWidth;
+      canvas.style.transform='rotate('+rotation+'deg)';
+      setMsg('转盘转动中……');
+      setTimeout(function(){
+        winners.push(win);
+        remaining=remaining.filter(function(x){return x!==win;});
+        drawWheel(); renderElders(); save();
+        setMsg('第 '+winners.length+' 位：<b>'+esc(win)+'</b> 成为本周长老');
+        if(!auto) lock(false);
+        resolve(win);
+      }, dur+90);
+    });
+  }
+  $('spinBtn').onclick=function(){ if(!busy) spinOne(3200); };
+  $('hub').onclick=function(){ if(!busy) spinOne(3200); };
+  $('spinAllBtn').onclick=function(){
+    if(busy) return;
+    auto=true; lock(true);
+    (function next(){
+      if(winners.length>=5 || !remaining.length){
+        auto=false; lock(false); setMsg('本周 5 位长老已抽出，可复制名单发群里。'); return;
+      }
+      spinOne(1200).then(next);
+    })();
+  };
+  $('resetBtn').onclick=function(){
+    if(busy) return;
+    winners=[]; remaining=names.slice(); rotation=0;
+    canvas.style.transition='none'; canvas.style.transform='rotate(0deg)'; void canvas.offsetWidth;
+    drawWheel(); renderElders(); save(); renderStat();
+    setMsg('已清空，重新抽选。');
+  };
+  $('saveRoster').onclick=function(){
+    if(busy) return;
+    var arr=$('roster').value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+    var seen={}, out=[];
+    arr.forEach(function(x){ if(!seen[x]){ seen[x]=1; out.push(x); } });
+    if(out.length<5){ setMsg('名录至少要 5 位才能抽满长老。'); return; }
+    names=out; ls(KR, names.join('\n'));
+    winners=[]; remaining=names.slice(); rotation=0;
+    canvas.style.transition='none'; canvas.style.transform='rotate(0deg)'; void canvas.offsetWidth;
+    drawWheel(); renderElders(); save(); renderStat();
+    setMsg('名录已更新，共 '+names.length+' 位，请重新抽选。');
+  };
+  $('copyBtn').onclick=function(){
+    if(!winners.length){ setMsg('还没抽出长老。'); return; }
+    var txt='【弑神归来】本周长老\n'+winners.map(function(w,i){return (i+1)+'. '+w;}).join('\n');
+    function ok(){ setMsg('名单已复制。'); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){ setMsg('复制失败，请手动长按下方名单复制。'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fallback); }
+    else fallback();
+  };
+  load(); drawWheel(); renderElders(); renderStat();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# 弑神归来 · 神器传说宗门攻略站
+# 云原生开发「仅预览模式」：进入仓库页面点击右上角「云原生开发」，
+# 平台将跳过 WebIDE，直接打开站点预览页（业务服务固定监听 8686 端口）。
+# 预览地址形如 https://<id>-8686.cnb.run
+# 官方文档：https://docs.cnb.cool/zh/workspaces/only-preview.html
+$:
+  vscode:
+    - docker:
+        image: python:3-alpine
+      services:
+        - name: vscode
+          options:
+            onlyPreview: true
+            launch: python3 -m http.server 8686 --bind 0.0.0.0
+            daemon: true
+            keepAliveTimeout: 24h
+            backup: false
