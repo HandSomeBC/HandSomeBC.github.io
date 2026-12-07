@@ -13,5 +13,5 @@ $:
             onlyPreview: true
             launch: python3 -m http.server 8686 --bind 0.0.0.0
             daemon: true
-            keepAliveTimeout: 24h
+            keepAliveTimeout: 18h
             backup: false
